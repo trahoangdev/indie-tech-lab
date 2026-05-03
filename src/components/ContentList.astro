@@ -1,0 +1,35 @@
+---
+interface Item {
+  title: string;
+  href: string;
+  summary?: string;
+  date?: string | null;
+  meta?: string;
+}
+interface Props {
+  items: Item[];
+  empty?: string;
+}
+const { items, empty = "No entries yet." } = Astro.props;
+---
+
+{items.length === 0 ? (
+  <p class="terminal text-sm">{empty}</p>
+) : (
+  <ul class="flex flex-col divide-y divide-[color:var(--color-border)]" role="list">
+    {items.map((it) => (
+      <li class="py-4">
+        <a href={it.href} class="group flex flex-col gap-1">
+          <div class="flex items-baseline justify-between gap-3">
+            <h3 class="text-base font-medium text-[color:var(--color-text)] group-hover:text-[color:var(--color-primary)] transition-colors">
+              {it.title}
+            </h3>
+            {it.date && <time class="text-xs font-mono text-[color:var(--color-muted)] shrink-0">{it.date}</time>}
+          </div>
+          {it.summary && <p class="text-sm text-[color:var(--color-muted)] leading-relaxed">{it.summary}</p>}
+          {it.meta && <p class="text-xs font-mono text-[color:var(--color-muted)]/80">{it.meta}</p>}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

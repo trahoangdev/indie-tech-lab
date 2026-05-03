@@ -1,0 +1,23 @@
+---
+import { STATUS_META, type Status } from "~/lib/status";
+import StatusIcon from "./StatusIcon.astro";
+
+interface Props {
+  status: Status;
+  size?: "sm" | "md";
+  class?: string;
+}
+const { status, size = "sm", class: className = "" } = Astro.props;
+const meta = STATUS_META[status];
+const padding = size === "md" ? "0.25rem 0.6rem" : "0.15rem 0.5rem";
+const fontSize = size === "md" ? "0.78rem" : "0.7rem";
+---
+
+<span
+  class={`inline-flex items-center gap-1.5 rounded-full border font-mono uppercase tracking-wide ${className}`}
+  style={`color:${meta.color};background:${meta.bg};border-color:${meta.border};padding:${padding};font-size:${fontSize};line-height:1;`}
+  aria-label={`Status: ${meta.label}`}
+>
+  <StatusIcon name={meta.icon as any} size={size === "md" ? 14 : 12} />
+  <span>{meta.label}</span>
+</span>

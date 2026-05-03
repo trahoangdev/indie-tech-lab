@@ -1,0 +1,55 @@
+---
+// Inline SVG icons for project status. Pair with label so status is never color-only.
+interface Props {
+  name: "lightbulb" | "hammer" | "play" | "pause" | "broken" | "skull" | "archive";
+  size?: number;
+  class?: string;
+}
+const { name, size = 14, class: className = "" } = Astro.props;
+const stroke = "currentColor";
+---
+
+{name === "lightbulb" && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} aria-hidden="true">
+    <path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3v1h6v-1c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z" />
+  </svg>
+)}
+{name === "hammer" && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} aria-hidden="true">
+    <path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9" />
+    <path d="M17.64 15 22 10.64" />
+    <path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 2.26" />
+  </svg>
+)}
+{name === "play" && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={stroke} class={className} aria-hidden="true">
+    <path d="M6 4l14 8-14 8V4z" />
+  </svg>
+)}
+{name === "pause" && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} stroke-width="2" class={className} aria-hidden="true">
+    <rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" />
+  </svg>
+)}
+{name === "broken" && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} aria-hidden="true">
+    <path d="M12 2a10 10 0 0 1 8 16" />
+    <path d="M4 12a10 10 0 0 0 14 8.5" />
+    <path d="m4 4 16 16" />
+  </svg>
+)}
+{name === "skull" && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} aria-hidden="true">
+    <path d="M9 22v-3h6v3" />
+    <path d="M5 16a7 7 0 1 1 14 0v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3z" />
+    <circle cx="9" cy="13" r="1.2" fill={stroke} />
+    <circle cx="15" cy="13" r="1.2" fill={stroke} />
+  </svg>
+)}
+{name === "archive" && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} aria-hidden="true">
+    <rect x="3" y="3" width="18" height="5" rx="1" />
+    <path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" />
+    <path d="M10 12h4" />
+  </svg>
+)}

@@ -1,0 +1,41 @@
+---
+title: "PromptVault"
+contentType: "Experiment"
+status: "Failed"
+type: "AI Tool"
+stack: ["Next.js", "Supabase", "Tailwind"]
+createdAt: "2026-05-01"
+startedAt: "2026-05-01"
+updatedAt: "2026-05-08"
+buildTime: "7 days"
+targetUsers: ["Developer", "Content Creator", "Marketer"]
+demoUrl: null
+sourceUrl: null
+summary: "A prompt management app that failed because the workflow was not painful enough."
+tags: ["validation", "ai-tools"]
+featured: false
+failureAnalysis: "promptvault-postmortem"
+lifecycle: "Published"
+---
+
+PromptVault was a 7-day experiment to test whether developers and creators
+would adopt a dedicated app for storing, tagging, and reusing AI prompts.
+
+## What I built
+
+- Auth, prompt CRUD, tags, search, and quick copy.
+- Built on Next.js + Supabase + Tailwind.
+- Shipped a working prototype to 12 testers.
+
+## Why it died
+
+Twelve users said the tool was *useful* but not painful enough to open daily.
+Their actual workflow was: keep a few prompts in a notes app, paste, edit, move on.
+The friction I imagined did not exist for the people I asked.
+
+## What was reused
+
+The tag and search components became the seed for a future tiny tool.
+The Supabase auth setup is now a reusable starter.
+
+See the full failure analysis: [promptvault-postmortem](/case-studies/promptvault-postmortem).

@@ -1,0 +1,71 @@
+---
+title: "Why Indie Tech Lab uses Astro + MDX + Tailwind"
+contentType: "Tech Decision"
+decision: "Use Astro + MDX + Tailwind for the lab; defer Next.js until there is a real reason."
+createdAt: "2026-05-03"
+updatedAt: "2026-05-03"
+summary: "Astro + MDX is the smallest stack that satisfies the lab's content-first, performance, and SEO goals without backend cost."
+tags: ["tech-decisions", "astro", "mdx"]
+featured: false
+lifecycle: "Published"
+---
+
+## Context
+
+The lab is a content-heavy personal site: experiments, build logs, notes,
+tools, workflows, decisions, case studies. There is no auth, no
+multi-tenant data, no real-time features. Hosting must be free or cheap
+and the site must score Lighthouse ≥ 95 on content routes.
+
+## Options considered
+
+- **Astro + MDX + Tailwind** — static-first, content collections, MDX,
+  zero JS by default.
+- **Next.js + MDX + Tailwind** — same DX but app-server overhead and a
+  bigger client bundle.
+- **Plain HTML/CSS** — fastest, but every cross-link, sitemap, and
+  schema must be hand-written.
+- **Notion/Obsidian publish** — fastest content authoring, but no
+  control over schemas, tags, or routing.
+
+## Chosen option
+
+**Astro + MDX + Tailwind.**
+
+## Why
+
+- Content-first: collections + Zod schemas enforce the AGENTS.md
+  metadata rules at build time.
+- Zero JS by default keeps the JS budget below 75 KB gzipped.
+- MDX lets a project page mix prose, code, and tiny interactive demos
+  without a separate framework.
+- Static output deploys anywhere for free.
+- Authoring in Markdown plus frontmatter matches how I already write.
+
+## Trade-offs
+
+- No server-side dynamic logic out of the box. Anything dynamic must be
+  built as an island or moved to a tool with its own minimal backend later.
+- Astro components are not React; some component libraries are off the
+  table or need adapters.
+- Heavy interactive tools (e.g. dashboards) will eventually need a more
+  app-like framework.
+
+## Use this when
+
+- The project is content-heavy with light interactivity.
+- SEO and performance are non-negotiable.
+- There is no real need for a database on day one.
+- The author is fine writing in Markdown / MDX.
+
+## Avoid this when
+
+- The product is an authenticated dashboard.
+- Most of the value is dynamic, server-rendered data.
+- The team needs a CMS UI for non-technical writers.
+
+## Final recommendation
+
+Start with Astro + MDX. Switch to Next.js only when a specific tool inside
+the lab needs auth, server actions, or database-backed user data — and
+even then, keep that tool as a separate sub-app, not a rewrite of the lab.

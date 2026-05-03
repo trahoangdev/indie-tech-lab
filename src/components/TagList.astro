@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: string[];
+  prefix?: string;
+  class?: string;
+}
+const { items, prefix, class: className = "" } = Astro.props;
+---
+
+{items.length > 0 && (
+  <ul class={`flex flex-wrap gap-1.5 ${className}`} role="list">
+    {items.map((t) => (
+      <li class="chip">
+        {prefix && <span class="text-[color:var(--color-muted)]/70">{prefix}</span>}
+        <span>{t}</span>
+      </li>
+    ))}
+  </ul>
+)}

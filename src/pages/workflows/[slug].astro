@@ -1,0 +1,23 @@
+---
+import ContentDetail from "~/layouts/ContentDetail.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const items = (await getCollection("workflows")).filter(isPublicEntry);
+  return items.map((i) => ({ params: { slug: i.slug }, props: { entry: i } }));
+}
+const { entry } = Astro.props as { entry: any };
+const { Content } = await entry.render();
+const d = entry.data;
+---
+
+<ContentDetail
+  title={d.title}
+  summary={d.summary}
+  contentType="AI Workflow"
+  date={d.updatedAt}
+  meta={d.tools.map((t: string) => ({ label: "tool", value: t }))}
+>
+  <Content />
+</ContentDetail>

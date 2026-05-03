@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+import StatusBadge from "./StatusBadge.astro";
+import TagList from "./TagList.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+const { project } = Astro.props;
+const d = project.data;
+const href = `/lab/${project.slug}`;
+---
+
+<article class="card p-5 flex flex-col gap-3 h-full">
+  <header class="flex items-start justify-between gap-3">
+    <div class="min-w-0">
+      <a href={href} class="block group">
+        <h3 class="text-lg font-semibold text-[color:var(--color-text)] group-hover:text-[color:var(--color-primary)] transition-colors truncate">
+          {d.title}
+        </h3>
+      </a>
+      <p class="terminal text-xs mt-1">{d.type}</p>
+    </div>
+    <StatusBadge status={d.status} />
+  </header>
+
+  <p class="text-sm text-[color:var(--color-muted)] leading-relaxed line-clamp-3">
+    {d.summary}
+  </p>
+
+  {d.stack.length > 0 && <TagList items={d.stack} />}
+
+  <footer class="mt-auto pt-3 border-t border-[color:var(--color-border)] flex items-center justify-between text-xs">
+    <a href={href} class="text-[color:var(--color-primary)] hover:underline underline-offset-4">
+      Read more →
+    </a>
+    <div class="flex gap-3 text-[color:var(--color-muted)]">
+      {d.demoUrl && (
+        <a href={d.demoUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">demo</a>
+      )}
+      {d.sourceUrl && (
+        <a href={d.sourceUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">source</a>
+      )}
+    </div>
+  </footer>
+</article>

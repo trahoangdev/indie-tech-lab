@@ -1,0 +1,44 @@
+---
+title: "LaunchLens · Day 0 — Choosing the idea and locking the scope"
+contentType: "Build Log"
+project: "launchlens"
+day: 0
+date: "2026-05-03"
+createdAt: "2026-05-03"
+updatedAt: "2026-05-03"
+summary: "Picked LaunchLens as the first tool. Defined a no-login, local-first MVP with a 60-second scoring flow."
+tags: ["build-log", "launchlens"]
+featured: false
+lifecycle: "Published"
+---
+
+## Goal
+
+Pick the first tiny tool of the lab and lock its MVP before writing code.
+
+## What I built
+
+- Decided on LaunchLens over StackPicker for the first tool, because its
+  output (a Markdown scorecard) feeds directly back into the lab's content
+  loop. Every future experiment will be scored with it.
+- Wrote the MVP scope: 4 inputs, 4 scores, 1 recommendation, 1 export.
+- Picked the stack: Astro + TypeScript + Tailwind + Local Storage. No
+  backend, no auth, no DB.
+
+## What broke
+
+- Initial scope had 8 questions. Cut to 4 after re-reading the lab's
+  "Build small" rule.
+- Almost added a Supabase backend "just in case." Removed it before any
+  package was installed.
+
+## What I learned
+
+- The strongest version of a tiny tool is one that runs in the browser
+  with zero accounts and produces a copy-pasteable artifact.
+- Writing the MVP scope before the first commit kills 50% of yak-shaving.
+
+## Next step
+
+Day 1: build the question flow UI as a single page, no routing, no state
+management. Just a form and a result card.

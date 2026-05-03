@@ -1,0 +1,88 @@
+---
+title: "Why PromptVault died: a workflow that was not painful enough"
+contentType: "Failure Analysis"
+project: "promptvault"
+createdAt: "2026-05-09"
+updatedAt: "2026-05-09"
+summary: "PromptVault shipped in 7 days and died on day 8. Honest post-mortem of the wrong assumption."
+tags: ["failure-analysis", "ai-tools", "validation"]
+featured: false
+lifecycle: "Published"
+---
+
+## Original idea
+
+A web app where developers, content creators, and marketers could save,
+tag, search, and copy AI prompts they reuse often.
+
+## Why it sounded good
+
+- AI usage is exploding.
+- Everyone has prompts scattered in notes, docs, chats.
+- A dedicated tool seemed like an obvious upgrade.
+
+## Target user
+
+Developers, content creators, marketers who use AI daily.
+
+## What I built
+
+A 7-day MVP on Next.js + Supabase + Tailwind:
+
+- Auth.
+- Create, edit, tag, search, copy prompts.
+- Public landing page describing the value prop.
+
+## What I validated
+
+Twelve users tested the prototype across one week. Each one used it once,
+then forgot.
+
+## What went wrong
+
+The pain I imagined did not match the pain that actually exists.
+
+Most testers said something close to:
+
+> "It is useful, but I do not have *that* many prompts. I keep five in a
+> notes app and that is fine."
+
+Their workflow was lighter than my mental model. The product solved a
+problem that did not justify a new tool.
+
+## Wrong assumption
+
+> Users have enough prompts, often enough, that managing them in a notes app
+> becomes painful.
+
+False for the segment I tested. Possibly true for a niche of power users,
+but that niche was not the audience I designed for.
+
+## Stopping reason
+
+Effort to grow > expected value. No clear angle to fix the assumption
+without rebuilding the audience and the product.
+
+## What I learned
+
+- Validate the **workflow**, not the **feature**, before building.
+- A landing page test would have caught this in one day instead of seven.
+- "Useful" is not the same as "I will use it again next week."
+
+## What I would do differently
+
+- Start with a landing page and a waitlist.
+- Ask testers to describe their current workflow before showing the product.
+- Measure repeat usage at day 3 and day 7 instead of asking opinions.
+
+## Reusable assets
+
+- Tag + search components, ported into the lab's component library.
+- Supabase auth setup as a starter snippet.
+- The validation lesson, now embedded in [LaunchLens](/lab/launchlens).
+
+## Final status
+
+```text
+Killed-by-evidence. Buried in /graveyard. Lessons reused.
+```

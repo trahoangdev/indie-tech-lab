@@ -1,0 +1,26 @@
+---
+import ContentDetail from "~/layouts/ContentDetail.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const logs = (await getCollection("build-logs")).filter(isPublicEntry);
+  return logs.map((l) => ({ params: { slug: l.slug }, props: { entry: l } }));
+}
+const { entry } = Astro.props as { entry: any };
+const { Content } = await entry.render();
+const d = entry.data;
+---
+
+<ContentDetail
+  title={d.title}
+  summary={d.summary}
+  contentType="Build Log"
+  date={d.date}
+  meta={[
+    { label: "project", value: d.project, href: `/lab/${d.project}` },
+    ...(d.day != null ? [{ label: "day", value: String(d.day) }] : []),
+  ]}
+>
+  <Content />
+</ContentDetail>

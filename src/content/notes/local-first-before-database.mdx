@@ -1,0 +1,40 @@
+---
+title: "Use Local Storage before adding a database"
+contentType: "Tech Note"
+relatedProject: "launchlens"
+createdAt: "2026-05-03"
+updatedAt: "2026-05-03"
+summary: "For tiny validation tools, Local Storage is enough until user accounts or cross-device sync become real requirements."
+tags: ["local-first", "mvp", "launchlens"]
+featured: false
+lifecycle: "Published"
+---
+
+## Context
+
+LaunchLens needs to remember a draft scorecard while someone edits an idea.
+The first instinct was to add a small database because the data *might* be
+useful later.
+
+## Decision
+
+Use browser Local Storage first.
+
+## Why
+
+- No accounts are required.
+- The scorecard is useful even if it never leaves the browser.
+- Export to Markdown is the real durable artifact.
+- A database would add schema work, hosting concerns, and privacy questions
+  before there is traction.
+
+## When to upgrade
+
+Add a backend only when at least one of these becomes true:
+
+- Users need account-based history.
+- Users ask for cross-device sync.
+- Shared public scorecards become part of the product.
+- Analytics proves people return and reuse the tool.
+
+Until then, Local Storage keeps the MVP honest and small.

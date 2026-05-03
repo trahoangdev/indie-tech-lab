@@ -1,0 +1,44 @@
+---
+title: "LaunchLens"
+contentType: "Experiment"
+status: "Building"
+type: "Developer Tool"
+stack: ["Astro", "TypeScript", "Tailwind", "Local Storage"]
+createdAt: "2026-05-03"
+startedAt: "2026-05-03"
+updatedAt: "2026-05-03"
+buildTime: "14 days"
+targetUsers: ["Indie Hacker", "Solo Builder", "Developer"]
+demoUrl: null
+sourceUrl: null
+summary: "A small tool for scoring micro SaaS ideas before building them."
+tags: ["validation", "idea-scoring"]
+featured: true
+failureAnalysis: null
+lifecycle: "Published"
+---
+
+LaunchLens is the first tiny tool of the lab. The thesis: indie hackers
+keep building before validating because there is no fast, honest way to
+**score an idea** before committing 7+ days to it.
+
+## MVP scope
+
+- Input idea name and short description.
+- Score: pain level, target user clarity, monetization potential, build difficulty.
+- Compute total score.
+- Recommend `Build`, `Validate More`, or `Kill`.
+- Export result as Markdown to drop into a build log.
+
+No login. No backend. Local Storage only. Astro + TypeScript + Tailwind.
+
+## Current assumption being tested
+
+> Solo builders will use a 60-second scoring tool *before* writing code,
+> if the output is a copy-pasteable Markdown block.
+
+If they do not, LaunchLens moves to `Failed` with a public post-mortem.
+
+## Status
+
+Day 0 done. Build logs will land in [/build-logs](/build-logs).
