@@ -15,31 +15,31 @@ const isActive = (href: string) =>
   href === "/" ? pathname === "/" : pathname.startsWith(href);
 ---
 
-<header class="sticky top-0 z-30 backdrop-blur-md bg-[color:var(--color-bg)]/70 border-b border-[color:var(--color-border)]">
-  <div class="container-prose flex items-center justify-between gap-6 py-3">
+<header class="sticky top-0 z-30 border-b border-[color:var(--color-faded-stone)] bg-[color:var(--color-canvas-white)]/88 backdrop-blur-md">
+  <div class="container-prose flex items-center justify-between gap-6 py-4">
     <a href="/" class="flex items-center gap-2 group" aria-label="Indie Tech Lab — home">
-      <span aria-hidden="true" class="grid place-items-center size-7 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] text-[color:var(--color-primary)]">
+      <span aria-hidden="true" class="grid place-items-center size-9 rounded-[var(--radius-full)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] text-[color:var(--color-midnight-ink)] transition-colors group-hover:border-[color:var(--color-midnight-ink)]">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 3v6L3 21h18L15 9V3" />
           <path d="M9 3h6" />
         </svg>
       </span>
-      <span class="font-mono text-sm tracking-tight">
-        <span class="text-[color:var(--color-text)]">indie</span><span class="text-[color:var(--color-muted)]">/</span><span class="text-[color:var(--color-primary)]">tech-lab</span>
+      <span class="font-semibold tracking-[-0.03em]">
+        <span class="text-[color:var(--color-text)]">Indie</span><span class="text-[color:var(--color-muted)]"> Tech </span><span class="text-[color:var(--color-text)]">Lab</span>
       </span>
     </a>
     <nav aria-label="Primary" class="hidden md:block">
-      <ul class="flex items-center gap-1 text-sm">
+      <ul class="flex items-center gap-1 rounded-[var(--radius-full)] border border-[color:var(--color-faded-stone)] bg-[color:var(--color-faded-stone)]/65 p-1 text-sm">
         {links.map((l) => (
           <li>
             <a
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
               class:list={[
-                "px-2.5 py-1.5 rounded-md transition-colors",
+                "inline-flex min-h-10 items-center rounded-[var(--radius-full)] px-4 py-2 transition-colors",
                 isActive(l.href)
-                  ? "text-[color:var(--color-primary)] bg-[color:var(--color-surface)]"
-                  : "text-[color:var(--color-muted)] hover:text-[color:var(--color-text)] hover:bg-[color:var(--color-surface)]/60",
+                  ? "bg-[color:var(--color-canvas-white)] text-[color:var(--color-midnight-ink)]"
+                  : "text-[color:var(--color-muted)] hover:bg-[color:var(--color-canvas-white)] hover:text-[color:var(--color-text)]",
               ]}
             >{l.label}</a>
           </li>
@@ -47,14 +47,14 @@ const isActive = (href: string) =>
       </ul>
     </nav>
     <details class="md:hidden relative">
-      <summary class="list-none cursor-pointer p-2 rounded-md border border-[color:var(--color-border)] text-[color:var(--color-muted)]" aria-label="Open menu">
+      <summary class="list-none cursor-pointer rounded-[var(--radius-full)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-3 text-[color:var(--color-muted)]" aria-label="Open menu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </summary>
-      <div class="absolute right-0 mt-2 w-56 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] shadow-xl p-2">
+      <div class="absolute right-0 mt-2 w-64 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-2">
         <ul class="flex flex-col text-sm">
           {links.map((l) => (
             <li>
-              <a href={l.href} class="block px-3 py-2 rounded-md hover:bg-[color:var(--color-surface-2)]">{l.label}</a>
+              <a href={l.href} class="block rounded-[var(--radius-full)] px-4 py-3 hover:bg-[color:var(--color-off-white-sage)]">{l.label}</a>
             </li>
           ))}
         </ul>

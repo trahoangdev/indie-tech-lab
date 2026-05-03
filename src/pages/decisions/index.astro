@@ -10,10 +10,10 @@ const decisions = (await getCollection("decisions")).filter(isPublicEntry).sort(
 ---
 
 <Layout title="Tech Decisions" description="Short technical decision records explaining trade-offs.">
-  <header class="mb-10">
+  <header class="mb-12 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
     <p class="terminal text-sm mb-3">git log ./decisions</p>
-    <h1 class="text-3xl md:text-4xl font-semibold">Tech Decisions</h1>
-    <p class="mt-3 text-[color:var(--color-muted)] max-w-2xl">
+    <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl">Tech Decisions</h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">
       Practical trade-offs from building real things. Not dogma.
     </p>
   </header>

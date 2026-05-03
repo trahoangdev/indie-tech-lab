@@ -1,16 +1,16 @@
 ---
 const year = new Date().getFullYear();
 ---
-<footer class="border-t border-[color:var(--color-border)] mt-24">
-  <div class="container-prose py-10 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-sm text-[color:var(--color-muted)]">
+<footer class="mt-24 border-t border-[color:var(--color-faded-stone)] bg-[color:var(--color-canvas-white)]">
+  <div class="container-prose flex flex-col gap-4 py-10 text-sm text-[color:var(--color-muted)] md:flex-row md:items-center md:justify-between">
     <p class="terminal">indie-tech-lab // {year}</p>
     <p>
       Built small. Shipped fast. Documented honestly.
     </p>
     <nav aria-label="Footer">
       <ul class="flex gap-4">
-        <li><a href="/about" class="hover:text-[color:var(--color-text)]">About</a></li>
-        <li><a href="/privacy" class="hover:text-[color:var(--color-text)]">Privacy</a></li>
+        <li><a href="/about" class="rounded-[var(--radius-full)] px-3 py-2 hover:bg-[color:var(--color-off-white-sage)] hover:text-[color:var(--color-text)]">About</a></li>
+        <li><a href="/privacy" class="rounded-[var(--radius-full)] px-3 py-2 hover:bg-[color:var(--color-off-white-sage)] hover:text-[color:var(--color-text)]">Privacy</a></li>
       </ul>
     </nav>
   </div>
