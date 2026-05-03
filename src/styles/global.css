@@ -175,6 +175,14 @@
     margin-block: 1rem;
   }
 
+  .not-prose {
+    max-width: none;
+  }
+
+  .not-prose :where(h1, h2, h3, h4, p, ul, ol, li) {
+    margin-block: 0;
+  }
+
   .button-primary {
     display: inline-flex;
     align-items: center;

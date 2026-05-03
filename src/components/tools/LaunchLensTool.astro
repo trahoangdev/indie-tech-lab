@@ -1,0 +1,257 @@
+<section class="not-prose mt-10 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]" data-launchlens>
+  <form class="card bg-[color:var(--color-canvas-white)] p-6 md:p-8" data-launchlens-form>
+    <div class="mb-6">
+      <p class="terminal mb-3 text-xs">score ./idea</p>
+      <h2 class="text-3xl font-bold tracking-[-0.03em]">Score an idea before building</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[color:var(--color-muted)]">
+        Rate the idea across pain, audience clarity, monetization, and build difficulty. The result is saved locally in this browser.
+      </p>
+    </div>
+
+    <div class="grid gap-5">
+      <label class="grid gap-2">
+        <span class="text-sm font-medium">Idea name</span>
+        <input class="min-h-12 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] px-4 text-base outline-none transition focus:border-[color:var(--color-midnight-ink)]" name="ideaName" type="text" placeholder="LaunchLens" autocomplete="off" data-field="ideaName" />
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-medium">Short description</span>
+        <textarea class="min-h-32 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] px-4 py-3 text-base leading-relaxed outline-none transition focus:border-[color:var(--color-midnight-ink)]" name="description" placeholder="A tiny tool that helps solo builders score micro SaaS ideas before writing code." data-field="description"></textarea>
+      </label>
+
+      <div class="grid gap-4">
+        <label class="grid gap-2 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-4">
+          <span class="flex items-center justify-between gap-4 text-sm font-medium">
+            Pain level
+            <output class="font-mono text-sm" data-output="pain">3</output>
+          </span>
+          <input name="pain" type="range" min="1" max="5" value="3" data-field="pain" />
+          <span class="text-xs text-[color:var(--color-muted)]">1 = mild annoyance, 5 = urgent and repeated pain.</span>
+        </label>
+
+        <label class="grid gap-2 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-4">
+          <span class="flex items-center justify-between gap-4 text-sm font-medium">
+            Target user clarity
+            <output class="font-mono text-sm" data-output="clarity">3</output>
+          </span>
+          <input name="clarity" type="range" min="1" max="5" value="3" data-field="clarity" />
+          <span class="text-xs text-[color:var(--color-muted)]">1 = vague audience, 5 = specific reachable user.</span>
+        </label>
+
+        <label class="grid gap-2 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-4">
+          <span class="flex items-center justify-between gap-4 text-sm font-medium">
+            Monetization potential
+            <output class="font-mono text-sm" data-output="money">3</output>
+          </span>
+          <input name="money" type="range" min="1" max="5" value="3" data-field="money" />
+          <span class="text-xs text-[color:var(--color-muted)]">1 = unclear payment path, 5 = clear buyer and value.</span>
+        </label>
+
+        <label class="grid gap-2 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-4">
+          <span class="flex items-center justify-between gap-4 text-sm font-medium">
+            Build difficulty
+            <output class="font-mono text-sm" data-output="difficulty">3</output>
+          </span>
+          <input name="difficulty" type="range" min="1" max="5" value="3" data-field="difficulty" />
+          <span class="text-xs text-[color:var(--color-muted)]">1 = weekend build, 5 = high complexity. Lower difficulty scores better.</span>
+        </label>
+      </div>
+    </div>
+  </form>
+
+  <aside class="card flex flex-col gap-6 bg-[color:var(--color-off-white-sage)] p-6 md:p-8">
+    <div>
+      <p class="terminal mb-3 text-xs">result</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-5">
+          <p class="font-mono text-xs uppercase tracking-[0.03em] text-[color:var(--color-muted)]">Total</p>
+          <p class="mt-3 text-5xl font-bold tracking-[-0.03em]" data-total>12</p>
+          <p class="mt-1 text-xs text-[color:var(--color-muted)]">out of 20</p>
+        </div>
+        <div class="rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-5">
+          <p class="font-mono text-xs uppercase tracking-[0.03em] text-[color:var(--color-muted)]">Decision</p>
+          <p class="mt-3 text-2xl font-bold tracking-[-0.03em]" data-recommendation>Validate More</p>
+        </div>
+      </div>
+      <p class="mt-5 text-sm leading-relaxed text-[color:var(--color-muted)]" data-rationale>
+        The idea has some signal, but it needs sharper validation before a full build.
+      </p>
+    </div>
+
+    <div>
+      <div class="mb-3 flex items-center justify-between gap-4">
+        <h3 class="text-lg font-bold tracking-[-0.03em]">Markdown export</h3>
+        <span class="font-mono text-xs text-[color:var(--color-muted)]" data-copy-status aria-live="polite"></span>
+      </div>
+      <textarea class="min-h-72 w-full rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-4 font-mono text-xs leading-relaxed outline-none focus:border-[color:var(--color-midnight-ink)]" readonly data-markdown></textarea>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="button-primary" data-copy>Copy Markdown</button>
+      <button type="button" class="button-ghost" data-download>Download .md</button>
+      <button type="button" class="button-ghost" data-reset>Reset</button>
+    </div>
+  </aside>
+</section>
+
+<script>
+  const STORAGE_KEY = "launchlens-scorecard";
+  const root = document.querySelector("[data-launchlens]");
+
+  if (root) {
+    const fields = {
+      ideaName: root.querySelector("[data-field='ideaName']"),
+      description: root.querySelector("[data-field='description']"),
+      pain: root.querySelector("[data-field='pain']"),
+      clarity: root.querySelector("[data-field='clarity']"),
+      money: root.querySelector("[data-field='money']"),
+      difficulty: root.querySelector("[data-field='difficulty']"),
+    };
+
+    const outputs = {
+      pain: root.querySelector("[data-output='pain']"),
+      clarity: root.querySelector("[data-output='clarity']"),
+      money: root.querySelector("[data-output='money']"),
+      difficulty: root.querySelector("[data-output='difficulty']"),
+      total: root.querySelector("[data-total]"),
+      recommendation: root.querySelector("[data-recommendation]"),
+      rationale: root.querySelector("[data-rationale]"),
+      markdown: root.querySelector("[data-markdown]"),
+      copyStatus: root.querySelector("[data-copy-status]"),
+    };
+
+    const getValue = (key, fallback = "") => fields[key]?.value || fallback;
+    const getNumber = (key) => Number(getValue(key, "3"));
+
+    function getScore() {
+      const pain = getNumber("pain");
+      const clarity = getNumber("clarity");
+      const money = getNumber("money");
+      const difficulty = getNumber("difficulty");
+      const difficultyScore = 6 - difficulty;
+      const total = pain + clarity + money + difficultyScore;
+
+      if (total >= 16 && pain >= 4 && clarity >= 4) {
+        return {
+          total,
+          recommendation: "Build",
+          rationale: "The idea has strong pain, a clear user, and manageable scope. Build a tiny validation MVP.",
+        };
+      }
+
+      if (total <= 9 || pain <= 2) {
+        return {
+          total,
+          recommendation: "Kill",
+          rationale: "The current signal is weak. Kill or rewrite the idea before spending build time.",
+        };
+      }
+
+      return {
+        total,
+        recommendation: "Validate More",
+        rationale: "The idea has some signal, but it needs sharper validation before a full build.",
+      };
+    }
+
+    function getMarkdown(score) {
+      const ideaName = getValue("ideaName", "Untitled idea").trim() || "Untitled idea";
+      const description = getValue("description", "No description yet.").trim() || "No description yet.";
+      const difficulty = getNumber("difficulty");
+      const difficultyScore = 6 - difficulty;
+
+      return [
+        `# LaunchLens score: ${ideaName}`,
+        "",
+        `**Description:** ${description}`,
+        "",
+        "## Scores",
+        "",
+        `- Pain level: ${getNumber("pain")}/5`,
+        `- Target user clarity: ${getNumber("clarity")}/5`,
+        `- Monetization potential: ${getNumber("money")}/5`,
+        `- Build difficulty: ${difficulty}/5`,
+        `- Build simplicity score: ${difficultyScore}/5`,
+        "",
+        `**Total:** ${score.total}/20`,
+        `**Recommendation:** ${score.recommendation}`,
+        "",
+        "## Rationale",
+        "",
+        score.rationale,
+        "",
+        "## Next step",
+        "",
+        score.recommendation === "Build"
+          ? "Define the smallest validation MVP and ship it in 3-7 days."
+          : score.recommendation === "Kill"
+            ? "Stop this version of the idea or rewrite the core assumption."
+            : "Interview the target user, test willingness to pay, or narrow the use case.",
+      ].join("\n");
+    }
+
+    function saveState() {
+      const state = Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field?.value || ""]));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      try {
+        const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        Object.entries(state).forEach(([key, value]) => {
+          if (fields[key] && typeof value === "string") fields[key].value = value;
+        });
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    function render() {
+      const score = getScore();
+      outputs.pain.textContent = String(getNumber("pain"));
+      outputs.clarity.textContent = String(getNumber("clarity"));
+      outputs.money.textContent = String(getNumber("money"));
+      outputs.difficulty.textContent = String(getNumber("difficulty"));
+      outputs.total.textContent = String(score.total);
+      outputs.recommendation.textContent = score.recommendation;
+      outputs.rationale.textContent = score.rationale;
+      outputs.markdown.value = getMarkdown(score);
+      saveState();
+    }
+
+    Object.values(fields).forEach((field) => field?.addEventListener("input", render));
+
+    root.querySelector("[data-copy]")?.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(outputs.markdown.value);
+      outputs.copyStatus.textContent = "Copied";
+      window.setTimeout(() => {
+        outputs.copyStatus.textContent = "";
+      }, 1800);
+    });
+
+    root.querySelector("[data-download]")?.addEventListener("click", () => {
+      const ideaName = getValue("ideaName", "launchlens-score").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "launchlens-score";
+      const blob = new Blob([outputs.markdown.value], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${ideaName}.md`;
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    root.querySelector("[data-reset]")?.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      fields.ideaName.value = "";
+      fields.description.value = "";
+      fields.pain.value = "3";
+      fields.clarity.value = "3";
+      fields.money.value = "3";
+      fields.difficulty.value = "3";
+      render();
+    });
+
+    loadState();
+    render();
+  }
+</script>

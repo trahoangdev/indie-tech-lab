@@ -1,0 +1,39 @@
+---
+title: "LaunchLens · Day 1 — Building the scoring flow"
+contentType: "Build Log"
+project: "launchlens"
+day: 1
+date: "2026-05-04"
+createdAt: "2026-05-04"
+updatedAt: "2026-05-04"
+summary: "Built the first usable LaunchLens MVP with local state, a scoring model, and Markdown export."
+tags: ["build-log", "launchlens", "local-first"]
+featured: false
+lifecycle: "Published"
+---
+
+## Goal
+
+Build the smallest usable version of LaunchLens: one form, one score, one recommendation, and one export.
+
+## What I built
+
+- A local-first scoring form for idea name and short description.
+- Four sliders: pain level, target user clarity, monetization potential, and build difficulty.
+- A 20-point scoring model where lower build difficulty improves the final score.
+- A recommendation system: `Build`, `Validate More`, or `Kill`.
+- A Markdown export block that can be copied or downloaded.
+- Local Storage persistence so a draft scorecard survives refreshes.
+
+## What broke
+
+- The tool page originally used the generic article detail layout, which made the interactive UI too narrow.
+- The fix was to give tool detail pages a wider layout while keeping the same content metadata and cross-linking pattern.
+
+## What I learned
+
+A tiny validation tool does not need accounts or a backend to be useful. The valuable artifact is the exported Markdown scorecard, not stored user data.
+
+## Next step
+
+Use LaunchLens on a real project idea and capture whether the recommendation changes the decision to build, validate, or kill.

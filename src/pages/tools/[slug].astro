@@ -1,5 +1,5 @@
 ---
-import ContentDetail from "~/layouts/ContentDetail.astro";
+import Layout from "~/layouts/Layout.astro";
 import { isPublicEntry } from "~/lib/content";
 import { getCollection } from "astro:content";
 
@@ -12,12 +12,25 @@ const { Content } = await entry.render();
 const d = entry.data;
 ---
 
-<ContentDetail
-  title={d.title}
-  summary={d.summary}
-  contentType="Tool"
-  date={d.updatedAt}
-  meta={d.project ? [{ label: "project", value: d.project, href: `/lab/${d.project}` }] : []}
->
-  <Content />
-</ContentDetail>
+<Layout title={d.title} description={d.summary}>
+  <article>
+    <header class="mb-10 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
+      <p class="terminal mb-3 text-sm">tool</p>
+      <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl">{d.title}</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">{d.summary}</p>
+      <div class="mt-5 flex flex-wrap gap-2 text-xs font-mono text-[color:var(--color-muted)]">
+        <span class="chip">Tool</span>
+        {d.updatedAt && <span class="chip">{d.updatedAt}</span>}
+        {d.project && (
+          <span class="chip">
+            <span class="text-[color:var(--color-muted)]/70">project:</span>
+            <a href={`/lab/${d.project}`} class="text-[color:var(--color-primary)] hover:text-[color:var(--color-highlight-orange)]">{d.project}</a>
+          </span>
+        )}
+      </div>
+    </header>
+    <div class="prose-lab" style="max-width: none;">
+      <Content />
+    </div>
+  </article>
+</Layout>
