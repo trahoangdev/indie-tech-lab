@@ -223,6 +223,29 @@
     background: var(--color-off-white-sage);
   }
 
+  .lab-search-input {
+    display: flex;
+    min-height: 44px;
+    width: 100%;
+    border: 1px solid var(--color-soft-concrete);
+    border-radius: var(--radius-full);
+    background: var(--color-off-white-sage);
+    color: var(--color-text);
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .lab-search-input::placeholder {
+    color: var(--color-muted);
+  }
+
+  .lab-search-input:focus {
+    border-color: var(--color-midnight-ink);
+    background: var(--color-canvas-white);
+  }
+
   .lab-select {
     position: relative;
     display: grid;

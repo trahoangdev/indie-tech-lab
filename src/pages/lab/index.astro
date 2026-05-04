@@ -35,7 +35,18 @@ const stacks = [...new Set(projects.flatMap((p) => p.data.stack))].sort();
           Showing <span class="font-mono text-[color:var(--color-text)]" data-lab-count>{projects.length}</span> of <span class="font-mono text-[color:var(--color-text)]">{projects.length}</span> projects.
         </p>
       </div>
-      <div class="grid gap-3 md:grid-cols-3 lg:min-w-[42rem]">
+      <div class="grid gap-3 lg:min-w-[42rem]">
+        <div>
+          <span class="lab-select__label">Search</span>
+          <input
+            type="text"
+            placeholder="Search projects..."
+            class="lab-search-input"
+            data-lab-search
+            autocomplete="off"
+          />
+        </div>
+        <div class="grid gap-3 md:grid-cols-3">
         <div class="lab-select" data-filter="status" data-value="all">
           <span class="lab-select__label">Status</span>
           <button class="lab-select__button" type="button" aria-haspopup="listbox" aria-expanded="false">
@@ -69,6 +80,7 @@ const stacks = [...new Set(projects.flatMap((p) => p.data.stack))].sort();
             {stacks.map((stack) => <button type="button" role="option" aria-selected="false" data-option-value={stack}>{stack}</button>)}
           </div>
         </div>
+        </div>
       </div>
     </div>
   </section>
@@ -89,9 +101,11 @@ const stacks = [...new Set(projects.flatMap((p) => p.data.stack))].sort();
     const count = document.querySelector("[data-lab-count]");
     const empty = document.querySelector("[data-lab-empty]");
     const controls = [...labFilters.querySelectorAll("[data-filter]")];
+    const searchInput = labFilters.querySelector("[data-lab-search]");
 
     function applyFilters() {
       const selected = Object.fromEntries(controls.map((control) => [control.dataset.filter, control.dataset.value]));
+      const query = (searchInput?.value ?? "").toLowerCase().trim();
       let visible = 0;
 
       cards.forEach((card) => {
@@ -99,7 +113,8 @@ const stacks = [...new Set(projects.flatMap((p) => p.data.stack))].sort();
         const matchesStatus = selected.status === "all" || card.dataset.status === selected.status;
         const matchesType = selected.type === "all" || card.dataset.type === selected.type;
         const matchesStack = selected.stack === "all" || stack.includes(selected.stack);
-        const matches = matchesStatus && matchesType && matchesStack;
+        const matchesSearch = !query || (card.dataset.search ?? "").includes(query);
+        const matches = matchesStatus && matchesType && matchesStack && matchesSearch;
 
         card.hidden = !matches;
         if (matches) visible += 1;
@@ -148,6 +163,8 @@ const stacks = [...new Set(projects.flatMap((p) => p.data.stack))].sort();
         });
       }
     });
+
+    searchInput?.addEventListener("input", applyFilters);
 
     applyFilters();
   }

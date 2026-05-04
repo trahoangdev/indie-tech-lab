@@ -17,6 +17,7 @@ const href = `/lab/${project.slug}`;
   data-status={d.status}
   data-type={d.type}
   data-stack={d.stack.join("|")}
+  data-search={`${d.title} ${d.summary} ${d.type} ${d.stack.join(" ")}`.toLowerCase()}
 >
   <header class="flex items-start justify-between gap-3">
     <div class="min-w-0">

@@ -18,6 +18,14 @@ const buildLogs = (await getCollection("build-logs")).filter(isPublicEntry).sort
 
 const decisions = (await getCollection("decisions")).filter(isPublicEntry).slice(0, 3);
 
+const tools = (await getCollection("tools")).filter(isPublicEntry).sort(
+  (a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? "")
+).slice(0, 3);
+
+const notes = (await getCollection("notes")).filter(isPublicEntry).sort(
+  (a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? "")
+).slice(0, 3);
+
 const counts = {
   total: projects.length,
   building: projects.filter((p) => p.data.status === "Building").length,
@@ -104,6 +112,42 @@ const counts = {
       />
     </div>
   </section>
+
+  {tools.length > 0 && (
+    <section class="border-t border-[color:var(--color-soft-concrete)] py-16">
+      <div class="flex items-baseline justify-between mb-6">
+        <h2 class="text-3xl font-bold tracking-[-0.03em]">Tiny tools</h2>
+        <a href="/tools" class="button-ghost text-sm">All tools →</a>
+      </div>
+      <ContentList
+        items={tools.map((t) => ({
+          title: t.data.title,
+          href: `/tools/${t.slug}`,
+          summary: t.data.summary,
+          date: t.data.updatedAt,
+        }))}
+        empty="No tools published yet."
+      />
+    </section>
+  )}
+
+  {notes.length > 0 && (
+    <section class="border-t border-[color:var(--color-soft-concrete)] py-16">
+      <div class="flex items-baseline justify-between mb-6">
+        <h2 class="text-3xl font-bold tracking-[-0.03em]">Tech notes</h2>
+        <a href="/notes" class="button-ghost text-sm">All notes →</a>
+      </div>
+      <ContentList
+        items={notes.map((n) => ({
+          title: n.data.title,
+          href: `/notes/${n.slug}`,
+          summary: n.data.summary,
+          date: n.data.updatedAt,
+        }))}
+        empty="No notes published yet."
+      />
+    </section>
+  )}
 
   {grave.length > 0 && (
     <section class="border-t border-[color:var(--color-soft-concrete)] py-16">
