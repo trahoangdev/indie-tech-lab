@@ -1,0 +1,398 @@
+---
+---
+
+<div class="stackpicker not-prose" id="stackpicker-app">
+  <div class="stackpicker__progress" id="sp-progress">
+    <div class="stackpicker__progress-bar" id="sp-progress-bar"></div>
+  </div>
+
+  <!-- Step screens -->
+  <div class="stackpicker__screen is-active" data-step="0">
+    <h2 class="stackpicker__title">What are you building?</h2>
+    <p class="stackpicker__desc">Pick the closest match.</p>
+    <div class="stackpicker__options" data-question="projectType">
+      <button type="button" data-value="content">Content site / blog / docs</button>
+      <button type="button" data-value="webapp">Web app with user accounts</button>
+      <button type="button" data-value="tool">Small utility / tool / calculator</button>
+      <button type="button" data-value="landing">Landing page / marketing site</button>
+      <button type="button" data-value="ecommerce">E-commerce / storefront</button>
+      <button type="button" data-value="api">API / backend service</button>
+    </div>
+  </div>
+
+  <div class="stackpicker__screen" data-step="1">
+    <h2 class="stackpicker__title">Do you need user authentication?</h2>
+    <p class="stackpicker__desc">Login, signup, user sessions.</p>
+    <div class="stackpicker__options" data-question="auth">
+      <button type="button" data-value="no">No auth needed</button>
+      <button type="button" data-value="simple">Simple auth (email/password or OAuth)</button>
+      <button type="button" data-value="complex">Complex auth (roles, permissions, teams)</button>
+    </div>
+  </div>
+
+  <div class="stackpicker__screen" data-step="2">
+    <h2 class="stackpicker__title">What about data storage?</h2>
+    <p class="stackpicker__desc">Where will your data live?</p>
+    <div class="stackpicker__options" data-question="data">
+      <button type="button" data-value="none">No database needed</button>
+      <button type="button" data-value="local">Browser only (Local Storage)</button>
+      <button type="button" data-value="simple-db">Simple database (few tables)</button>
+      <button type="button" data-value="complex-db">Complex database (relations, queries, real-time)</button>
+    </div>
+  </div>
+
+  <div class="stackpicker__screen" data-step="3">
+    <h2 class="stackpicker__title">Your experience level?</h2>
+    <p class="stackpicker__desc">Be honest — this affects complexity trade-offs.</p>
+    <div class="stackpicker__options" data-question="experience">
+      <button type="button" data-value="beginner">Beginner (learning fundamentals)</button>
+      <button type="button" data-value="intermediate">Intermediate (built a few projects)</button>
+      <button type="button" data-value="advanced">Advanced (comfortable with most tools)</button>
+    </div>
+  </div>
+
+  <div class="stackpicker__screen" data-step="4">
+    <h2 class="stackpicker__title">Deploy preference?</h2>
+    <p class="stackpicker__desc">Where do you want to host it?</p>
+    <div class="stackpicker__options" data-question="deploy">
+      <button type="button" data-value="simple">Simple & free (static hosts)</button>
+      <button type="button" data-value="serverless">Serverless (Vercel, Netlify Functions)</button>
+      <button type="button" data-value="server">Traditional server (VPS, Docker)</button>
+      <button type="button" data-value="nopreference">No preference</button>
+    </div>
+  </div>
+
+  <!-- Result screen -->
+  <div class="stackpicker__screen" data-step="result">
+    <h2 class="stackpicker__title">Your recommended stack</h2>
+    <div class="stackpicker__result" id="sp-result"></div>
+    <div class="stackpicker__actions">
+      <button type="button" class="button-primary" id="sp-copy">Copy as Markdown</button>
+      <button type="button" class="button-ghost" id="sp-restart">Start over</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stackpicker {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .stackpicker__progress {
+    height: 4px;
+    background: var(--color-soft-concrete);
+    border-radius: var(--radius-full);
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+  }
+
+  .stackpicker__progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--color-highlight-orange);
+    border-radius: var(--radius-full);
+    transition: width 300ms ease;
+  }
+
+  .stackpicker__screen {
+    display: none;
+  }
+
+  .stackpicker__screen.is-active {
+    display: block;
+    animation: sp-fade-in 200ms ease;
+  }
+
+  @keyframes sp-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stackpicker__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .stackpicker__desc {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stackpicker__options {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .stackpicker__options button {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0.85rem 1.25rem;
+    border: 1px solid var(--color-soft-concrete);
+    border-radius: var(--radius-2xl);
+    background: var(--color-canvas-white);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+
+  .stackpicker__options button:hover {
+    border-color: var(--color-midnight-ink);
+    background: var(--color-off-white-sage);
+    transform: translateX(4px);
+  }
+
+  .stackpicker__result {
+    margin-block: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-soft-concrete);
+    border-radius: var(--radius-3xl);
+    background: var(--color-off-white-sage);
+  }
+
+  .stackpicker__result h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+
+  .stackpicker__result .sp-stack-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-soft-concrete);
+  }
+
+  .stackpicker__result .sp-stack-item:last-child {
+    border-bottom: none;
+  }
+
+  .stackpicker__result .sp-stack-name {
+    font-weight: 600;
+    min-width: 7rem;
+    color: var(--color-text);
+  }
+
+  .stackpicker__result .sp-stack-reason {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .stackpicker__result .sp-tradeoffs {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-soft-concrete);
+  }
+
+  .stackpicker__result .sp-tradeoffs h4 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .stackpicker__result .sp-tradeoffs p {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .stackpicker__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+</style>
+
+<script>
+  const STACKS = {
+    content: {
+      framework: { name: "Astro", reason: "Fast, content-first, great SEO" },
+      styling: { name: "Tailwind CSS", reason: "Rapid utility-first styling" },
+      content: { name: "MDX", reason: "Markdown with components" },
+      hosting: { name: "Netlify / Vercel", reason: "Free tier, instant deploys" },
+    },
+    webapp: {
+      framework: { name: "Next.js", reason: "Full-stack React with API routes" },
+      styling: { name: "Tailwind CSS", reason: "Rapid utility-first styling" },
+      language: { name: "TypeScript", reason: "Type safety prevents runtime bugs" },
+    },
+    tool: {
+      framework: { name: "Astro", reason: "Islands architecture, minimal JS shipped" },
+      styling: { name: "Tailwind CSS", reason: "Rapid utility-first styling" },
+      language: { name: "TypeScript", reason: "Type safety for logic-heavy tools" },
+    },
+    landing: {
+      framework: { name: "Astro", reason: "Zero JS by default, blazing fast" },
+      styling: { name: "Tailwind CSS", reason: "Ship fast without custom CSS" },
+      hosting: { name: "Netlify", reason: "Forms, redirects, free hosting" },
+    },
+    ecommerce: {
+      framework: { name: "Next.js", reason: "SSR for dynamic product pages" },
+      styling: { name: "Tailwind CSS", reason: "Consistent design system" },
+      language: { name: "TypeScript", reason: "Type safety for business logic" },
+    },
+    api: {
+      runtime: { name: "Node.js", reason: "Large ecosystem, async-first" },
+      language: { name: "TypeScript", reason: "Type safety for API contracts" },
+      hosting: { name: "Railway / Fly.io", reason: "Simple container hosting" },
+    },
+  };
+
+  const AUTH_ADDONS = {
+    no: null,
+    simple: { name: "Supabase Auth", reason: "Free tier, OAuth built-in, quick setup" },
+    complex: { name: "Supabase Auth + RLS", reason: "Row-level security, roles, team support" },
+  };
+
+  const DATA_ADDONS = {
+    none: null,
+    local: { name: "Local Storage", reason: "No backend needed, instant" },
+    "simple-db": { name: "Supabase (PostgreSQL)", reason: "Free tier, real-time, REST API" },
+    "complex-db": { name: "Supabase (PostgreSQL)", reason: "Relational, real-time subscriptions, RLS" },
+  };
+
+  const DEPLOY_OVERRIDES = {
+    simple: { name: "Netlify", reason: "Free static hosting, instant deploys" },
+    serverless: { name: "Vercel", reason: "Serverless functions, edge runtime" },
+    server: { name: "Railway", reason: "Container deploys, persistent processes" },
+  };
+
+  const EXPERIENCE_NOTES = {
+    beginner: "Prioritizing simplicity and good documentation. Avoid config-heavy tools.",
+    intermediate: "Balanced stack. You can handle moderate complexity.",
+    advanced: "Full flexibility. No simplification needed.",
+  };
+
+  const app = document.getElementById("stackpicker-app");
+  const screens = app.querySelectorAll("[data-step]");
+  const progressBar = document.getElementById("sp-progress-bar");
+  const resultDiv = document.getElementById("sp-result");
+
+  const answers = {};
+  let currentStep = 0;
+  const totalSteps = 5;
+
+  function showStep(step) {
+    screens.forEach((s) => s.classList.remove("is-active"));
+    const target = app.querySelector(`[data-step="${step}"]`);
+    if (target) target.classList.add("is-active");
+    progressBar.style.width = `${(step / totalSteps) * 100}%`;
+  }
+
+  function generateResult() {
+    const base = STACKS[answers.projectType] || STACKS.content;
+    const stack = { ...base };
+
+    // Auth addon
+    const auth = AUTH_ADDONS[answers.auth];
+    if (auth) stack.auth = auth;
+
+    // Data addon
+    const data = DATA_ADDONS[answers.data];
+    if (data) stack.data = data;
+
+    // Deploy override
+    if (answers.deploy !== "nopreference" && DEPLOY_OVERRIDES[answers.deploy]) {
+      stack.hosting = DEPLOY_OVERRIDES[answers.deploy];
+    }
+
+    // Experience adjustments
+    if (answers.experience === "beginner") {
+      if (stack.framework?.name === "Next.js" && answers.projectType !== "webapp" && answers.projectType !== "ecommerce") {
+        stack.framework = { name: "Astro", reason: "Simpler mental model for beginners" };
+      }
+    }
+
+    // Build result HTML
+    let html = `<h3>Recommended for: ${getProjectLabel(answers.projectType)}</h3>`;
+    html += Object.entries(stack)
+      .map(([, item]) => `<div class="sp-stack-item"><span class="sp-stack-name">${item.name}</span><span class="sp-stack-reason">${item.reason}</span></div>`)
+      .join("");
+
+    html += `<div class="sp-tradeoffs"><h4>Trade-offs</h4><p>${EXPERIENCE_NOTES[answers.experience]}</p></div>`;
+
+    resultDiv.innerHTML = html;
+
+    // Save to localStorage
+    localStorage.setItem("stackpicker-last", JSON.stringify({ answers, stack, date: new Date().toISOString() }));
+  }
+
+  function getProjectLabel(type) {
+    const labels = {
+      content: "Content site / blog / docs",
+      webapp: "Web app with user accounts",
+      tool: "Small utility / tool",
+      landing: "Landing page",
+      ecommerce: "E-commerce",
+      api: "API / backend service",
+    };
+    return labels[type] || type;
+  }
+
+  function toMarkdown() {
+    const saved = JSON.parse(localStorage.getItem("stackpicker-last") || "{}");
+    if (!saved.stack) return "";
+
+    let md = `# StackPicker Result\n\n`;
+    md += `**Project type:** ${getProjectLabel(saved.answers.projectType)}\n`;
+    md += `**Experience:** ${saved.answers.experience}\n`;
+    md += `**Auth:** ${saved.answers.auth}\n`;
+    md += `**Data:** ${saved.answers.data}\n`;
+    md += `**Deploy:** ${saved.answers.deploy}\n\n`;
+    md += `## Recommended Stack\n\n`;
+    md += Object.entries(saved.stack).map(([, item]) => `- **${item.name}** — ${item.reason}`).join("\n");
+    md += `\n\n---\n*Generated by [StackPicker](${window.location.href}) on ${new Date(saved.date).toLocaleDateString()}*\n`;
+    return md;
+  }
+
+  // Event: option buttons
+  app.addEventListener("click", (e) => {
+    const btn = e.target.closest(".stackpicker__options button");
+    if (!btn) return;
+
+    const question = btn.closest("[data-question]")?.dataset.question;
+    if (question) {
+      answers[question] = btn.dataset.value;
+      currentStep++;
+      if (currentStep >= totalSteps) {
+        generateResult();
+        showStep("result");
+        progressBar.style.width = "100%";
+      } else {
+        showStep(currentStep);
+      }
+    }
+  });
+
+  // Copy
+  document.getElementById("sp-copy")?.addEventListener("click", () => {
+    const md = toMarkdown();
+    navigator.clipboard.writeText(md).then(() => {
+      const btn = document.getElementById("sp-copy");
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy as Markdown"; }, 1500);
+    });
+  });
+
+  // Restart
+  document.getElementById("sp-restart")?.addEventListener("click", () => {
+    Object.keys(answers).forEach((k) => delete answers[k]);
+    currentStep = 0;
+    showStep(0);
+  });
+
+  // Init
+  showStep(0);
+</script>

@@ -1,0 +1,41 @@
+---
+title: "StackPicker Day 1"
+contentType: "Build Log"
+project: "stackpicker"
+day: 1
+date: "2026-05-04"
+summary: "Shipped StackPicker MVP: 5-question wizard with recommendation engine and Markdown export."
+createdAt: "2026-05-04"
+updatedAt: "2026-05-04"
+lifecycle: "Published"
+tags: ["wizard", "tech-decisions"]
+---
+
+## Goal
+
+Ship the StackPicker MVP: a 5-question wizard that recommends a tech stack based on project needs.
+
+## What I built
+
+- **StackPickerTool component**: Full wizard UI with 5 steps (project type, auth needs, data storage, experience level, deploy preference).
+- **Recommendation engine**: Context-aware stack suggestions based on answers, with trade-off notes.
+- **Result screen**: Displays recommended stack with one-line reasons and experience-level adjustments.
+- **Markdown export**: Copies result as formatted Markdown for README or planning docs.
+- **Local Storage**: Persists last result across page refreshes.
+- **Titan-style UI**: Smooth transitions, progress bar, consistent design language.
+
+## What broke
+
+Nothing significant. The wizard logic was straightforward since it's a linear flow with no branching complexity.
+
+## What I learned
+
+- Question order matters: starting with project type makes the most sense, since it anchors the rest of the recommendations.
+- Experience level is a useful modifier — beginners get simpler defaults (e.g., Astro over Next.js for content sites).
+- Trade-off notes are more valuable than just listing tools — they explain *why*.
+
+## Next step
+
+- Add links to relevant tech decisions in the result screen.
+- Consider adding "I already use X" constraints for partial recommendations.
+- Gather feedback from real users to refine the recommendation logic.

@@ -1,0 +1,33 @@
+---
+title: "StackPicker"
+contentType: "Tool"
+summary: "Answer 5 questions and get a recommended tech stack for your next project."
+createdAt: "2026-05-04"
+updatedAt: "2026-05-04"
+lifecycle: "Published"
+tags: ["tech-decisions", "wizard", "stack"]
+featured: true
+project: "stackpicker"
+---
+
+import StackPickerTool from "~/components/tools/StackPickerTool.astro";
+
+## What this does
+
+StackPicker asks 5 questions about your project — type, auth needs, data storage, experience level, and deploy preference — then recommends a concrete tech stack with one-line reasons for each choice.
+
+## When to use it
+
+- You are starting a new project and unsure which framework or database to pick.
+- You want a quick second opinion before committing to a stack.
+- You are a beginner and want a sensible default instead of analysis paralysis.
+
+## How it works
+
+1. Answer each question by clicking an option.
+2. Review the recommended stack and trade-off notes.
+3. Copy the result as Markdown for your project README or planning doc.
+
+All data stays in your browser. Nothing is sent to any server.
+
+<StackPickerTool />
