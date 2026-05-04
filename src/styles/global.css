@@ -222,6 +222,104 @@
     border-color: var(--color-midnight-ink);
     background: var(--color-off-white-sage);
   }
+
+  .lab-select {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .lab-select__label {
+    font-family: var(--font-mono);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .lab-select__button {
+    display: flex;
+    min-height: 44px;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 1px solid var(--color-soft-concrete);
+    border-radius: var(--radius-full);
+    background: var(--color-off-white-sage);
+    color: var(--color-text);
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+    text-align: left;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .lab-select__button:hover,
+  .lab-select.is-open .lab-select__button {
+    border-color: var(--color-midnight-ink);
+    background: var(--color-canvas-white);
+  }
+
+  .lab-select__menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    display: grid;
+    max-height: 18rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid var(--color-soft-concrete);
+    border-radius: var(--radius-2xl);
+    background: var(--color-canvas-white);
+    padding: 0.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-0.25rem);
+    transition: opacity 160ms ease, transform 160ms ease;
+    scrollbar-color: var(--color-soft-concrete) transparent;
+    scrollbar-width: thin;
+  }
+
+  .lab-select__menu::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .lab-select__menu::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 0.5rem;
+  }
+
+  .lab-select__menu::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-full);
+    background: var(--color-soft-concrete);
+  }
+
+  .lab-select__menu::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gunmetal-gray);
+  }
+
+  .lab-select.is-open .lab-select__menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .lab-select__menu button {
+    min-height: 38px;
+    border-radius: calc(var(--radius-2xl) - 6px);
+    padding-inline: 0.85rem;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    text-align: left;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .lab-select__menu button:hover,
+  .lab-select__menu button[aria-selected="true"] {
+    background: var(--color-off-white-sage);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
