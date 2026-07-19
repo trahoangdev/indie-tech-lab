@@ -89,13 +89,22 @@
     <div class="flex flex-wrap gap-3">
       <button type="button" class="button-primary" data-copy>Copy Markdown</button>
       <button type="button" class="button-ghost" data-download>Download .md</button>
-      <button type="button" class="button-ghost" data-reset>Reset</button>
+      <button type="button" class="button-ghost" data-reset>New / Reset</button>
+    </div>
+
+    <div class="border-t border-[color:var(--color-border)] pt-6 mt-2" data-history-section>
+      <h3 class="text-base font-bold tracking-[-0.02em] mb-4">Saved Scorecards</h3>
+      <div class="grid gap-3" data-history-list>
+        <!-- Dynamic list of scorecards will render here -->
+      </div>
+      <p class="text-xs text-[color:var(--color-muted)] mt-2" data-no-history>No saved scorecards yet. Name your idea to auto-save scorecard.</p>
     </div>
   </aside>
 </section>
 
 <script>
-  const STORAGE_KEY = "launchlens-scorecard";
+  const LIST_STORAGE_KEY = "launchlens-scorecards-list";
+  const ACTIVE_STORAGE_KEY = "launchlens-active-id";
   const root = document.querySelector("[data-launchlens]");
 
   if (root) {
@@ -118,8 +127,32 @@
       rationale: root.querySelector("[data-rationale]"),
       markdown: root.querySelector("[data-markdown]"),
       copyStatus: root.querySelector("[data-copy-status]"),
+      historyList: root.querySelector("[data-history-list]"),
+      noHistory: root.querySelector("[data-no-history]"),
     };
 
+    const RECOMMENDATION_COLORS = {
+      Build: {
+        color: "var(--color-status-live-text)",
+        bg: "var(--color-status-live-bg)",
+        border: "var(--color-status-live-border)"
+      },
+      "Validate More": {
+        color: "var(--color-status-building-text)",
+        bg: "var(--color-status-building-bg)",
+        border: "var(--color-status-building-border)"
+      },
+      Kill: {
+        color: "var(--color-status-failed-text)",
+        bg: "var(--color-status-failed-bg)",
+        border: "var(--color-status-failed-border)"
+      }
+    };
+
+    let activeId = null;
+    let scorecards = [];
+
+    const generateId = () => "scorecard-" + Date.now() + "-" + Math.random().toString(36).substr(2, 9);
     const getValue = (key, fallback = "") => fields[key]?.value || fallback;
     const getNumber = (key) => Number(getValue(key, "3"));
 
@@ -191,19 +224,144 @@
     }
 
     function saveState() {
-      const state = Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field?.value || ""]));
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const ideaName = getValue("ideaName").trim();
+      const score = getScore();
+      
+      if (!ideaName) return;
+
+      if (!activeId) {
+        activeId = generateId();
+        localStorage.setItem(ACTIVE_STORAGE_KEY, activeId);
+      }
+
+      const scorecard = {
+        id: activeId,
+        ideaName,
+        description: getValue("description").trim(),
+        pain: getNumber("pain"),
+        clarity: getNumber("clarity"),
+        money: getNumber("money"),
+        difficulty: getNumber("difficulty"),
+        total: score.total,
+        recommendation: score.recommendation,
+        updatedAt: new Date().toISOString(),
+      };
+
+      const index = scorecards.findIndex((s) => s.id === activeId);
+      if (index >= 0) {
+        scorecards[index] = scorecard;
+      } else {
+        scorecards.push(scorecard);
+      }
+
+      localStorage.setItem(LIST_STORAGE_KEY, JSON.stringify(scorecards));
+      renderHistory();
     }
 
     function loadState() {
       try {
-        const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        Object.entries(state).forEach(([key, value]) => {
-          if (fields[key] && typeof value === "string") fields[key].value = value;
-        });
+        scorecards = JSON.parse(localStorage.getItem(LIST_STORAGE_KEY) || "[]");
+        if (!Array.isArray(scorecards)) scorecards = [];
       } catch {
-        localStorage.removeItem(STORAGE_KEY);
+        scorecards = [];
       }
+
+      activeId = localStorage.getItem(ACTIVE_STORAGE_KEY);
+      const activeCard = scorecards.find((s) => s.id === activeId);
+
+      if (activeCard) {
+        fields.ideaName.value = activeCard.ideaName || "";
+        fields.description.value = activeCard.description || "";
+        fields.pain.value = String(activeCard.pain ?? 3);
+        fields.clarity.value = String(activeCard.clarity ?? 3);
+        fields.money.value = String(activeCard.money ?? 3);
+        fields.difficulty.value = String(activeCard.difficulty ?? 3);
+      } else {
+        activeId = null;
+        localStorage.removeItem(ACTIVE_STORAGE_KEY);
+      }
+    }
+
+    function loadScorecard(id) {
+      const item = scorecards.find((s) => s.id === id);
+      if (!item) return;
+
+      activeId = id;
+      localStorage.setItem(ACTIVE_STORAGE_KEY, id);
+
+      fields.ideaName.value = item.ideaName || "";
+      fields.description.value = item.description || "";
+      fields.pain.value = String(item.pain ?? 3);
+      fields.clarity.value = String(item.clarity ?? 3);
+      fields.money.value = String(item.money ?? 3);
+      fields.difficulty.value = String(item.difficulty ?? 3);
+
+      render();
+    }
+
+    function deleteScorecard(id) {
+      scorecards = scorecards.filter((s) => s.id !== id);
+      localStorage.setItem(LIST_STORAGE_KEY, JSON.stringify(scorecards));
+
+      if (activeId === id) {
+        activeId = null;
+        localStorage.removeItem(ACTIVE_STORAGE_KEY);
+        fields.ideaName.value = "";
+        fields.description.value = "";
+        fields.pain.value = "3";
+        fields.clarity.value = "3";
+        fields.money.value = "3";
+        fields.difficulty.value = "3";
+      }
+
+      render();
+    }
+
+    function renderHistory() {
+      if (!outputs.historyList) return;
+      outputs.historyList.innerHTML = "";
+
+      const sorted = [...scorecards].sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+
+      if (sorted.length === 0) {
+        outputs.noHistory?.classList.remove("hidden");
+        return;
+      } else {
+        outputs.noHistory?.classList.add("hidden");
+      }
+
+      sorted.forEach((item) => {
+        const colors = RECOMMENDATION_COLORS[item.recommendation] || RECOMMENDATION_COLORS["Validate More"];
+        const card = document.createElement("div");
+        card.className = "flex flex-col gap-2 rounded-[var(--radius-2xl)] border p-4 transition-all " + 
+          (activeId === item.id 
+            ? "border-[color:var(--color-accent)] bg-[color:var(--color-surface-2)]" 
+            : "border-[color:var(--color-border)] bg-[color:var(--color-canvas-white)] hover:border-[color:var(--color-primary)]");
+        
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0 flex-1">
+              <h4 class="font-bold text-sm tracking-[-0.02em] truncate text-[color:var(--color-text)]">${item.ideaName || "Untitled idea"}</h4>
+              <p class="text-xs text-[color:var(--color-muted)] mt-1 line-clamp-2">${item.description || "No description."}</p>
+            </div>
+            <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[9px] font-mono uppercase tracking-[0.03em] shrink-0" style="color:${colors.color}; background:${colors.bg}; border-color:${colors.border}; line-height:1.2;">
+              ${item.recommendation}
+            </span>
+          </div>
+          <div class="flex items-center justify-between border-t border-[color:var(--color-border)] pt-2.5 mt-1 text-xs">
+            <span class="font-mono text-[color:var(--color-muted)]">Score: <strong class="text-[color:var(--color-text)]">${item.total}/20</strong></span>
+            <div class="flex gap-2">
+              <button type="button" class="text-[color:var(--color-primary)] hover:underline font-medium cursor-pointer" data-load-id="${item.id}">Load</button>
+              <button type="button" class="text-[color:var(--color-danger)] hover:underline font-medium cursor-pointer" data-delete-id="${item.id}">Delete</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(`[data-load-id="${item.id}"]`)?.addEventListener("click", () => loadScorecard(item.id));
+        card.querySelector(`[data-delete-id="${item.id}"]`)?.addEventListener("click", () => deleteScorecard(item.id));
+
+        outputs.historyList.appendChild(card);
+      });
     }
 
     function render() {
@@ -216,7 +374,9 @@
       outputs.recommendation.textContent = score.recommendation;
       outputs.rationale.textContent = score.rationale;
       outputs.markdown.value = getMarkdown(score);
+      
       saveState();
+      renderHistory();
     }
 
     Object.values(fields).forEach((field) => field?.addEventListener("input", render));
@@ -241,7 +401,8 @@
     });
 
     root.querySelector("[data-reset]")?.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
+      activeId = null;
+      localStorage.removeItem(ACTIVE_STORAGE_KEY);
       fields.ideaName.value = "";
       fields.description.value = "";
       fields.pain.value = "3";

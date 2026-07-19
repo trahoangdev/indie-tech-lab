@@ -64,18 +64,24 @@
 
   <!-- Result screen -->
   <div class="stackpicker__screen" data-step="result">
-    <h2 class="stackpicker__title">Your recommended stack</h2>
-    <div class="stackpicker__result" id="sp-result"></div>
-    <div class="stackpicker__actions">
-      <button type="button" class="button-primary" id="sp-copy">Copy as Markdown</button>
-      <button type="button" class="button-ghost" id="sp-restart">Start over</button>
+    <div class="flex items-center justify-between gap-4 mb-4">
+      <h2 class="stackpicker__title !mb-0">Your Recommended Stack</h2>
+      <button type="button" class="button-ghost text-xs min-h-8 px-3 py-1" id="sp-restart">Start over</button>
+    </div>
+    
+    <div class="stackpicker__result" id="sp-result">
+      <!-- Generated dynamically -->
+    </div>
+    
+    <div class="stackpicker__actions mt-6">
+      <button type="button" class="button-primary" id="sp-copy">Copy Blueprint Markdown</button>
     </div>
   </div>
 </div>
 
 <style>
   .stackpicker {
-    max-width: 42rem;
+    max-width: 46rem;
     margin-inline: auto;
   }
 
@@ -92,7 +98,7 @@
     width: 0%;
     background: var(--color-highlight-orange);
     border-radius: var(--radius-full);
-    transition: width 300ms ease;
+    transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .stackpicker__screen {
@@ -101,11 +107,11 @@
 
   .stackpicker__screen.is-active {
     display: block;
-    animation: sp-fade-in 200ms ease;
+    animation: sp-fade-in 250ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   @keyframes sp-fade-in {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -144,67 +150,112 @@
   }
 
   .stackpicker__options button:hover {
-    border-color: var(--color-midnight-ink);
+    border-color: var(--color-primary);
     background: var(--color-off-white-sage);
     transform: translateX(4px);
   }
 
-  .stackpicker__result {
-    margin-block: 1.5rem;
-    padding: 1.5rem;
-    border: 1px solid var(--color-soft-concrete);
-    border-radius: var(--radius-3xl);
-    background: var(--color-off-white-sage);
+  .sp-blueprint-header {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
   }
 
-  .stackpicker__result h3 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: var(--color-text);
+  .sp-blueprint-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+    margin-bottom: 1.5rem;
   }
 
-  .stackpicker__result .sp-stack-item {
+  .sp-blueprint-card {
+    background: var(--color-canvas-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: 1.25rem;
     display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding-block: 0.5rem;
-    border-bottom: 1px solid var(--color-soft-concrete);
+    flex-col: column;
+    justify-content: space-between;
+    transition: border-color 180ms ease;
   }
 
-  .stackpicker__result .sp-stack-item:last-child {
-    border-bottom: none;
+  .sp-blueprint-card:hover {
+    border-color: var(--color-primary);
   }
 
-  .stackpicker__result .sp-stack-name {
-    font-weight: 600;
-    min-width: 7rem;
-    color: var(--color-text);
-  }
-
-  .stackpicker__result .sp-stack-reason {
-    color: var(--color-muted);
-    font-size: 0.875rem;
-  }
-
-  .stackpicker__result .sp-tradeoffs {
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-soft-concrete);
-  }
-
-  .stackpicker__result .sp-tradeoffs h4 {
-    font-size: 0.8rem;
-    font-weight: 600;
+  .sp-card-type {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
     color: var(--color-muted);
+    letter-spacing: 0.05em;
     margin-bottom: 0.5rem;
   }
 
-  .stackpicker__result .sp-tradeoffs p {
+  .sp-card-val {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+  }
+
+  .sp-card-reason {
+    font-size: 0.8rem;
     color: var(--color-muted);
-    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .sp-details-block {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .sp-details-block {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .sp-section-box {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    background: var(--color-off-white-sage);
+    padding: 1.25rem;
+  }
+
+  .sp-section-box h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.5rem;
+  }
+
+  .sp-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--color-text);
+    line-height: 1.45;
+    margin-bottom: 0.65rem;
+  }
+
+  .sp-check-item::before {
+    content: "—";
+    color: var(--color-accent);
+    font-weight: bold;
+  }
+
+  .sp-tradeoff-desc {
+    font-size: 0.82rem;
+    color: var(--color-muted);
     line-height: 1.5;
   }
 
@@ -216,65 +267,6 @@
 </style>
 
 <script>
-  const STACKS = {
-    content: {
-      framework: { name: "Astro", reason: "Fast, content-first, great SEO" },
-      styling: { name: "Tailwind CSS", reason: "Rapid utility-first styling" },
-      content: { name: "MDX", reason: "Markdown with components" },
-      hosting: { name: "Netlify / Vercel", reason: "Free tier, instant deploys" },
-    },
-    webapp: {
-      framework: { name: "Next.js", reason: "Full-stack React with API routes" },
-      styling: { name: "Tailwind CSS", reason: "Rapid utility-first styling" },
-      language: { name: "TypeScript", reason: "Type safety prevents runtime bugs" },
-    },
-    tool: {
-      framework: { name: "Astro", reason: "Islands architecture, minimal JS shipped" },
-      styling: { name: "Tailwind CSS", reason: "Rapid utility-first styling" },
-      language: { name: "TypeScript", reason: "Type safety for logic-heavy tools" },
-    },
-    landing: {
-      framework: { name: "Astro", reason: "Zero JS by default, blazing fast" },
-      styling: { name: "Tailwind CSS", reason: "Ship fast without custom CSS" },
-      hosting: { name: "Netlify", reason: "Forms, redirects, free hosting" },
-    },
-    ecommerce: {
-      framework: { name: "Next.js", reason: "SSR for dynamic product pages" },
-      styling: { name: "Tailwind CSS", reason: "Consistent design system" },
-      language: { name: "TypeScript", reason: "Type safety for business logic" },
-    },
-    api: {
-      runtime: { name: "Node.js", reason: "Large ecosystem, async-first" },
-      language: { name: "TypeScript", reason: "Type safety for API contracts" },
-      hosting: { name: "Railway / Fly.io", reason: "Simple container hosting" },
-    },
-  };
-
-  const AUTH_ADDONS = {
-    no: null,
-    simple: { name: "Supabase Auth", reason: "Free tier, OAuth built-in, quick setup" },
-    complex: { name: "Supabase Auth + RLS", reason: "Row-level security, roles, team support" },
-  };
-
-  const DATA_ADDONS = {
-    none: null,
-    local: { name: "Local Storage", reason: "No backend needed, instant" },
-    "simple-db": { name: "Supabase (PostgreSQL)", reason: "Free tier, real-time, REST API" },
-    "complex-db": { name: "Supabase (PostgreSQL)", reason: "Relational, real-time subscriptions, RLS" },
-  };
-
-  const DEPLOY_OVERRIDES = {
-    simple: { name: "Netlify", reason: "Free static hosting, instant deploys" },
-    serverless: { name: "Vercel", reason: "Serverless functions, edge runtime" },
-    server: { name: "Railway", reason: "Container deploys, persistent processes" },
-  };
-
-  const EXPERIENCE_NOTES = {
-    beginner: "Prioritizing simplicity and good documentation. Avoid config-heavy tools.",
-    intermediate: "Balanced stack. You can handle moderate complexity.",
-    advanced: "Full flexibility. No simplification needed.",
-  };
-
   const app = document.getElementById("stackpicker-app");
   const screens = app.querySelectorAll("[data-step]");
   const progressBar = document.getElementById("sp-progress-bar");
@@ -288,45 +280,9 @@
     screens.forEach((s) => s.classList.remove("is-active"));
     const target = app.querySelector(`[data-step="${step}"]`);
     if (target) target.classList.add("is-active");
-    progressBar.style.width = `${(step / totalSteps) * 100}%`;
-  }
-
-  function generateResult() {
-    const base = STACKS[answers.projectType] || STACKS.content;
-    const stack = { ...base };
-
-    // Auth addon
-    const auth = AUTH_ADDONS[answers.auth];
-    if (auth) stack.auth = auth;
-
-    // Data addon
-    const data = DATA_ADDONS[answers.data];
-    if (data) stack.data = data;
-
-    // Deploy override
-    if (answers.deploy !== "nopreference" && DEPLOY_OVERRIDES[answers.deploy]) {
-      stack.hosting = DEPLOY_OVERRIDES[answers.deploy];
-    }
-
-    // Experience adjustments
-    if (answers.experience === "beginner") {
-      if (stack.framework?.name === "Next.js" && answers.projectType !== "webapp" && answers.projectType !== "ecommerce") {
-        stack.framework = { name: "Astro", reason: "Simpler mental model for beginners" };
-      }
-    }
-
-    // Build result HTML
-    let html = `<h3>Recommended for: ${getProjectLabel(answers.projectType)}</h3>`;
-    html += Object.entries(stack)
-      .map(([, item]) => `<div class="sp-stack-item"><span class="sp-stack-name">${item.name}</span><span class="sp-stack-reason">${item.reason}</span></div>`)
-      .join("");
-
-    html += `<div class="sp-tradeoffs"><h4>Trade-offs</h4><p>${EXPERIENCE_NOTES[answers.experience]}</p></div>`;
-
-    resultDiv.innerHTML = html;
-
-    // Save to localStorage
-    localStorage.setItem("stackpicker-last", JSON.stringify({ answers, stack, date: new Date().toISOString() }));
+    
+    const percentage = step === "result" ? 100 : (step / totalSteps) * 100;
+    progressBar.style.width = `${percentage}%`;
   }
 
   function getProjectLabel(type) {
@@ -341,23 +297,229 @@
     return labels[type] || type;
   }
 
-  function toMarkdown() {
-    const saved = JSON.parse(localStorage.getItem("stackpicker-last") || "{}");
-    if (!saved.stack) return "";
+  function generateResult() {
+    const type = answers.projectType;
+    const auth = answers.auth;
+    const data = answers.data;
+    const exp = answers.experience;
+    const deploy = answers.deploy;
 
-    let md = `# StackPicker Result\n\n`;
-    md += `**Project type:** ${getProjectLabel(saved.answers.projectType)}\n`;
-    md += `**Experience:** ${saved.answers.experience}\n`;
-    md += `**Auth:** ${saved.answers.auth}\n`;
-    md += `**Data:** ${saved.answers.data}\n`;
-    md += `**Deploy:** ${saved.answers.deploy}\n\n`;
-    md += `## Recommended Stack\n\n`;
-    md += Object.entries(saved.stack).map(([, item]) => `- **${item.name}** — ${item.reason}`).join("\n");
-    md += `\n\n---\n*Generated by [StackPicker](${window.location.href}) on ${new Date(saved.date).toLocaleDateString()}*\n`;
-    return md;
+    // Advanced Matrix Recommendation Engine
+    let framework = { name: "Astro", reason: "Zero JS by default, excellent performance and SEO." };
+    let styling = { name: "Tailwind CSS v4", reason: "Sleek utilities, rapid UI design flow." };
+    let database = { name: "Local Storage", reason: "Local-first saving. Zero backend cost." };
+    let authService = { name: "None Needed", reason: "No registration required for MVP." };
+    let hosting = { name: "Netlify", reason: "Free static deployment with forms support." };
+    let tradeoffs = "";
+    let checklist = [];
+
+    // 1. Framework Selection
+    if (type === "webapp" || type === "ecommerce") {
+      if (exp === "beginner") {
+        framework = { name: "Astro (SSR mode)", reason: "Simple mental model for beginners, routes map to files." };
+      } else {
+        framework = { name: "Next.js (App Router)", reason: "Industry standard for server-rendered React applications." };
+      }
+    } else if (type === "api") {
+      if (exp === "advanced") {
+        framework = { name: "Fastify / Bun", reason: "Extremely fast runtime, native TypeScript compile step." };
+      } else {
+        framework = { name: "Express / Node.js", reason: "Most documented backend runtime framework." };
+      }
+    } else if (type === "tool") {
+      framework = { name: "Astro + TS", reason: "Build interactive tools using islands without bloating pages." };
+    }
+
+    // 2. Database Selection
+    if (data === "local") {
+      database = { name: "Local Storage", reason: "Local-first persistence, keeping configuration zero." };
+    } else if (data === "simple-db") {
+      if (deploy === "server" || exp === "advanced") {
+        database = { name: "SQLite + Prisma", reason: "File-based database, ideal for lightweight apps." };
+      } else {
+        database = { name: "Supabase (Postgres)", reason: "Hosted Postgres with instant API endpoints." };
+      }
+    } else if (data === "complex-db") {
+      database = { name: "Supabase (PostgreSQL)", reason: "Relational queries, real-time row streams, and full RLS." };
+    } else {
+      database = { name: "No DB", reason: "Static landing flow or pure utility tool." };
+    }
+
+    // 3. Auth Selection
+    if (auth === "simple") {
+      if (type === "api") {
+        authService = { name: "JWT Tokens", reason: "Stateless security pattern fit for APIs." };
+      } else if (database.name.includes("Supabase")) {
+        authService = { name: "Supabase Auth", reason: "Hosted auth, simple social logins." };
+      } else {
+        authService = { name: "Lucia Auth / NextAuth", reason: "Self-managed security fits your DB layer." };
+      }
+    } else if (auth === "complex") {
+      authService = { name: "Supabase Auth + RLS", reason: "Secure Row-Level Security templates." };
+    } else {
+      authService = { name: "None", reason: "Anonymous usage matches features." };
+    }
+
+    // 4. Hosting Selection
+    if (deploy === "server") {
+      hosting = { name: "Railway", reason: "Affordable containerized host with auto DB link." };
+    } else if (deploy === "serverless") {
+      hosting = { name: "Vercel", reason: "Optimized serverless endpoints." };
+    } else if (deploy === "simple") {
+      hosting = { name: "Netlify", reason: "Excellent static build pipelines." };
+    } else {
+      // Default guess based on stack
+      if (framework.name.includes("Next.js")) {
+        hosting = { name: "Vercel", reason: "Native integration fits next architecture." };
+      } else if (type === "api") {
+        hosting = { name: "Railway", reason: "Always-on runtime for API nodes." };
+      } else {
+        hosting = { name: "Netlify / Vercel", reason: "Standard serverless static hosting." };
+      }
+    }
+
+    // Adjusting for experience tradeoffs
+    if (exp === "beginner") {
+      tradeoffs = "You selected Beginner. We optimized your stack to avoid Docker config, local DB setups, and custom server scripts. This setup requires minimal configuration so you can focus entirely on code.";
+      checklist = [
+        "Read basic Astro concepts (Islands / SSR routing).",
+        "Set up a free Supabase project if using a database.",
+        "Deploy to Netlify/Vercel with one-click git imports."
+      ];
+    } else if (exp === "intermediate") {
+      tradeoffs = "Balanced stack. Moderate setup required. Highly scalable serverless capabilities, allowing you to move fast while structuring standard schemas.";
+      checklist = [
+        "Set up TypeScript strict checks in tsconfig.",
+        "Link database migrations locally (e.g. Prisma or Supabase CLI).",
+        "Configure basic security parameters (CORS, RLS)."
+      ];
+    } else {
+      tradeoffs = "Advanced configuration stack. Production grade. High control, fully typed interfaces, scalable databases, and custom deployment configurations.";
+      checklist = [
+        "Initialize project using specialized templates (e.g., create-next-app or Fastify template).",
+        "Write Dockerfile profiles for containerized setups.",
+        "Build secure database schemas with automated rollbacks."
+      ];
+    }
+
+    // Generate output HTML
+    let html = `
+      <div class="sp-blueprint-header">
+        <p class="terminal mb-1 text-xs">profile // target: ${getProjectLabel(type)}</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <span class="chip">Level: ${exp}</span>
+          <span class="chip">Auth: ${auth}</span>
+          <span class="chip">DB: ${data}</span>
+          <span class="chip">Deploy: ${deploy}</span>
+        </div>
+      </div>
+
+      <div class="sp-blueprint-grid">
+        <div class="sp-blueprint-card">
+          <div>
+            <div class="sp-card-type">Framework</div>
+            <div class="sp-card-val">${framework.name}</div>
+          </div>
+          <div class="sp-card-reason">${framework.reason}</div>
+        </div>
+
+        <div class="sp-blueprint-card">
+          <div>
+            <div class="sp-card-type">Database</div>
+            <div class="sp-card-val">${database.name}</div>
+          </div>
+          <div class="sp-card-reason">${database.reason}</div>
+        </div>
+
+        <div class="sp-blueprint-card">
+          <div>
+            <div class="sp-card-type">Security / Auth</div>
+            <div class="sp-card-val">${authService.name}</div>
+          </div>
+          <div class="sp-card-reason">${authService.reason}</div>
+        </div>
+
+        <div class="sp-blueprint-card">
+          <div>
+            <div class="sp-card-type">Hosting</div>
+            <div class="sp-card-val">${hosting.name}</div>
+          </div>
+          <div class="sp-card-reason">${hosting.reason}</div>
+        </div>
+      </div>
+
+      <div class="sp-details-block">
+        <div class="sp-section-box">
+          <h4>Execution Steps</h4>
+          <div class="grid gap-1">
+            ${checklist.map((item) => `<div class="sp-check-item">${item}</div>`).join("")}
+          </div>
+        </div>
+
+        <div class="sp-section-box">
+          <h4>Architectural Trade-offs</h4>
+          <p class="sp-tradeoff-desc">${tradeoffs}</p>
+        </div>
+      </div>
+    `;
+
+    resultDiv.innerHTML = html;
+
+    // Cache results for Markdown export
+    const payload = {
+      projectType: getProjectLabel(type),
+      experience: exp,
+      auth,
+      data,
+      deploy,
+      framework: framework.name,
+      database: database.name,
+      authService: authService.name,
+      hosting: hosting.name,
+      tradeoffs,
+      checklist
+    };
+
+    localStorage.setItem("stackpicker-last", JSON.stringify(payload));
   }
 
-  // Event: option buttons
+  function toMarkdown() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("stackpicker-last") || "{}");
+      if (!saved.framework) return "";
+
+      return [
+        `# StackPicker architectural blueprint`,
+        "",
+        `**Project type:** ${saved.projectType}`,
+        `**Experience level:** ${saved.experience}`,
+        `**Data requirement:** ${saved.data}`,
+        `**Deployment target:** ${saved.deploy}`,
+        "",
+        `## The Stack`,
+        "",
+        `- **Framework:** ${saved.framework}`,
+        `- **Database:** ${saved.database}`,
+        `- **Authentication:** ${saved.authService}`,
+        `- **Hosting:** ${saved.hosting}`,
+        "",
+        `## Trade-offs`,
+        "",
+        saved.tradeoffs,
+        "",
+        `## Next Steps`,
+        "",
+        saved.checklist.map((item) => `- [ ] ${item}`).join("\n"),
+        "",
+        `---`,
+        `*Generated by [StackPicker](${window.location.href})*`
+      ].join("\n");
+    } catch {
+      return "";
+    }
+  }
+
+  // Event handlers
   app.addEventListener("click", (e) => {
     const btn = e.target.closest(".stackpicker__options button");
     if (!btn) return;
@@ -369,24 +531,23 @@
       if (currentStep >= totalSteps) {
         generateResult();
         showStep("result");
-        progressBar.style.width = "100%";
       } else {
         showStep(currentStep);
       }
     }
   });
 
-  // Copy
+  // Copy Markdown
   document.getElementById("sp-copy")?.addEventListener("click", () => {
     const md = toMarkdown();
     navigator.clipboard.writeText(md).then(() => {
       const btn = document.getElementById("sp-copy");
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = "Copy as Markdown"; }, 1500);
+      btn.textContent = "Copied Blueprint!";
+      setTimeout(() => { btn.textContent = "Copy Blueprint Markdown"; }, 1500);
     });
   });
 
-  // Restart
+  // Start Over
   document.getElementById("sp-restart")?.addEventListener("click", () => {
     Object.keys(answers).forEach((k) => delete answers[k]);
     currentStep = 0;
