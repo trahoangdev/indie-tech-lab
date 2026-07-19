@@ -1,0 +1,40 @@
+---
+title: "PromptVault"
+contentType: "Experiment"
+status: "Failed"
+type: "AI Tool"
+stack: ["Next.js", "Supabase", "Tailwind"]
+createdAt: "2026-05-01"
+startedAt: "2026-05-01"
+updatedAt: "2026-05-08"
+buildTime: "7 ngày"
+targetUsers: ["Lập trình viên", "Sáng tạo nội dung", "Marketer"]
+demoUrl: null
+sourceUrl: null
+summary: "Một ứng dụng quản lý prompt đã thất bại do trải nghiệm thực tế chưa thực sự giải quyết được vấn đề nhức nhối."
+tags: ["validation", "ai-tools"]
+featured: false
+failureAnalysis: "vi/promptvault-postmortem"
+lifecycle: "Published"
+---
+
+PromptVault là một cuộc thử nghiệm trong vòng 7 ngày nhằm kiểm chứng xem liệu lập trình viên và những nhà sáng tạo nội dung có sẵn sàng chuyển sang sử dụng một ứng dụng riêng biệt chuyên cho việc lưu trữ, gắn thẻ và tái sử dụng các prompt AI hay không.
+
+## Những gì tôi đã xây dựng
+
+- Các chức năng: Xác thực người dùng (Auth), CRUD danh sách prompt, gắn nhãn (tags), tìm kiếm và sao chép nhanh.
+- Xây dựng trên nền tảng Next.js + Supabase + Tailwind.
+- Phân phát một bản mẫu thử nghiệm chạy được đến 12 người dùng thử.
+
+## Tại sao dự án dừng lại
+
+Mười hai người dùng thử nói rằng công cụ này *hữu ích* nhưng không đủ quan trọng và cấp thiết để mở nó ra sử dụng hàng ngày.
+Cách thức thực tế của họ là: lưu một vài prompt quan trọng trong ứng dụng ghi chú thông thường, copy-paste, chỉnh sửa, rồi tiếp tục công việc.
+Nỗi đau (pain point) về quản lý prompt mà tôi tự vẽ ra không thực sự tồn tại đối với những người tôi đã phỏng vấn.
+
+## Những gì được tái sử dụng
+
+- Thành phần giao diện tag và search đã được tái sử dụng cho các công cụ nhỏ sau này.
+- Cấu hình Supabase auth đã trở thành một mã nguồn mẫu (starter) có sẵn.
+
+Xem báo cáo phân tích thất bại chi tiết: [promptvault-postmortem](/vi/case-studies/promptvault-postmortem).

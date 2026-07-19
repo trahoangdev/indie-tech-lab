@@ -1,0 +1,45 @@
+---
+title: "LaunchLens"
+contentType: "Experiment"
+status: "Building"
+type: "Developer Tool"
+stack: ["Astro", "TypeScript", "Tailwind", "Local Storage"]
+createdAt: "2026-05-03"
+startedAt: "2026-05-03"
+updatedAt: "2026-05-04"
+buildTime: "14 ngày"
+targetUsers: ["Indie Hacker", "Solo Builder", "Lập trình viên"]
+demoUrl: "https://indietechlab.tech/tools/launchlens"
+sourceUrl: "https://github.com/trahoangdev/indie-tech-lab"
+summary: "Một công cụ nhỏ để chấm điểm các ý tưởng sản phẩm Micro SaaS trước khi bắt tay vào lập trình."
+tags: ["validation", "idea-scoring"]
+featured: true
+failureAnalysis: null
+lifecycle: "Published"
+---
+
+LaunchLens là công cụ nhỏ đầu tiên của phòng thử nghiệm. Giả thuyết đặt ra: các indie hacker thường bắt đầu code trước khi thực hiện bước xác thực (validate) vì không có một công cụ chấm điểm ý tưởng nhanh gọn và chân thực nhất trước khi dành 7 ngày trở lên để viết mã nguồn cho nó.
+
+## Phạm vi của bản thử nghiệm MVP
+
+- Nhập tên ý tưởng và mô tả ngắn gọn.
+- Chấm điểm: Mức độ đau đớn của thị trường (Pain level), tính rõ ràng của tệp khách hàng mục tiêu, tiềm năng doanh thu, độ khó khi triển khai.
+- Tự động tính tổng điểm.
+- Đưa ra lời khuyên: `Build` (Xây dựng), `Validate More` (Tiếp tục xác thực thêm), hoặc `Kill` (Dừng lại).
+- Xuất kết quả dưới định dạng Markdown để sao chép nhanh vào nhật ký.
+
+Không cần đăng nhập. Không có backend. Lưu trữ toàn bộ trên thiết bị cá nhân (Local Storage). Sử dụng Astro + TypeScript + Tailwind.
+
+## Giả thuyết đang kiểm nghiệm
+
+> Các nhà phát triển độc lập sẽ bỏ ra 60 giây để chấm điểm ý tưởng trước khi code, nếu kết quả trả về là một định dạng Markdown có thể copy-paste dễ dàng.
+
+Nếu giả thuyết này sai, LaunchLens sẽ được xếp vào Nghĩa địa kèm theo một bài học phân tích thất bại công khai.
+
+## Công cụ trực tuyến
+
+Phiên bản đầu tiên có thể sử dụng trực tiếp tại [Công cụ LaunchLens](/vi/tools/launchlens).
+
+## Trạng thái hiện tại
+
+Hoàn thành Ngày 1. Luồng chấm điểm cục bộ đã có thể sử dụng và xuất báo cáo dưới dạng Markdown.

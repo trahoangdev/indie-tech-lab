@@ -1,0 +1,39 @@
+---
+title: "LaunchLens · Ngày 1 — Xây dựng quy trình chấm điểm"
+contentType: "Build Log"
+project: "vi/launchlens"
+day: 1
+date: "2026-05-04"
+createdAt: "2026-05-04"
+updatedAt: "2026-05-04"
+summary: "Xây dựng bản MVP LaunchLens đầu tiên chạy tốt với local state, mô hình tính điểm, và tính năng xuất Markdown."
+tags: ["build-log", "launchlens", "local-first"]
+featured: false
+lifecycle: "Published"
+---
+
+## Mục tiêu
+
+Xây dựng phiên bản khả thi nhỏ nhất của LaunchLens: một biểu mẫu nhập liệu, một điểm số kết quả, một lời khuyên khuyên dùng và một khối xuất bản dữ liệu.
+
+## Những gì tôi đã thực hiện
+
+- Một biểu mẫu chấm điểm cục bộ nhập tên ý tưởng và mô tả ngắn gọn.
+- Bốn thanh trượt: mức độ đau đớn thị trường, tính rõ ràng của khách hàng mục tiêu, tiềm năng doanh thu và độ khó triển khai.
+- Mô hình chấm điểm trên thang 20 điểm, trong đó độ khó triển khai càng thấp thì điểm số cuối cùng càng được tối ưu.
+- Hệ thống khuyên dùng: `Build`, `Validate More`, hoặc `Kill`.
+- Khối xuất báo cáo dạng Markdown có thể sao chép nhanh hoặc tải xuống.
+- Lưu trữ trong Local Storage giúp bản nháp điểm số survives khi tải lại trang.
+
+## Những gì đã thay đổi/khắc phục
+
+- Trang công cụ ban đầu sử dụng giao diện bài viết thông thường làm phần nhập liệu tương tác bị quá hẹp.
+- Khắc phục bằng cách tạo cho các trang công cụ một khoảng hiển thị rộng hơn trong khi vẫn giữ nguyên siêu dữ liệu nội dung và cấu trúc liên kết chéo.
+
+## Bài học rút ra
+
+Một công cụ xác thực nhỏ không cần tài khoản hay backend để trở nên hữu ích. Sản phẩm giá trị thực sự ở đây là báo cáo điểm số Markdown được xuất ra, chứ không phải dữ liệu người dùng được lưu trữ trên server.
+
+## Bước tiếp theo
+
+Sử dụng LaunchLens trên một ý tưởng dự án thực tế và xem xem liệu lời khuyên của nó có thay đổi quyết định xây dựng, xác thực thêm hoặc dừng dự án hay không.
