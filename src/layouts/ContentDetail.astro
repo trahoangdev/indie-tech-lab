@@ -1,5 +1,6 @@
 ---
 import Layout from "~/layouts/Layout.astro";
+import { getLangFromUrl, localizePath, useTranslations, ui } from "~/lib/i18n";
 
 interface Props {
   title: string;
@@ -9,6 +10,8 @@ interface Props {
   meta?: { label: string; value: string; href?: string }[];
 }
 const { title, summary, contentType, date, meta = [] } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
 ---
 
 <Layout title={title} description={summary}>
@@ -20,12 +23,17 @@ const { title, summary, contentType, date, meta = [] } = Astro.props;
       <div class="mt-5 flex flex-wrap gap-2 text-xs font-mono text-[color:var(--color-muted)]">
         <span class="chip">{contentType}</span>
         {date && <span class="chip">{date}</span>}
-        {meta.map((m) => (
-          <span class="chip">
-            <span class="text-[color:var(--color-muted)]/70">{m.label}:</span>
-            {m.href ? <a href={m.href} class="text-[color:var(--color-primary)] hover:underline">{m.value}</a> : <span>{m.value}</span>}
-          </span>
-        ))}
+        {meta.map((m) => {
+          const translationKey = `meta.${m.label}`;
+          // @ts-ignore
+          const labelText = ui[lang][translationKey] || m.label;
+          return (
+            <span class="chip">
+              <span class="text-[color:var(--color-muted)]/70">{labelText}:</span>
+              {m.href ? <a href={localizePath(m.href, lang)} class="text-[color:var(--color-primary)] hover:underline">{m.value}</a> : <span>{m.value}</span>}
+            </span>
+          );
+        })}
       </div>
     </header>
     <div class="prose-lab">

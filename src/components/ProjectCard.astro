@@ -2,13 +2,18 @@
 import type { CollectionEntry } from "astro:content";
 import StatusBadge from "./StatusBadge.astro";
 import TagList from "./TagList.astro";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
 
 interface Props {
   project: CollectionEntry<"projects">;
 }
 const { project } = Astro.props;
 const d = project.data;
-const href = `/lab/${project.slug}`;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+// Calculate target slug without vi/ folder prefix for clean routing
+const baseSlug = project.slug.startsWith("vi/") ? project.slug.replace("vi/", "") : project.slug;
+const href = localizePath(`/lab/${baseSlug}`, lang);
 ---
 
 <article
@@ -39,14 +44,14 @@ const href = `/lab/${project.slug}`;
 
   <footer class="mt-auto flex items-center justify-between border-t border-[color:var(--color-soft-concrete)] pt-5 text-sm">
     <a href={href} class="font-medium text-[color:var(--color-primary)] hover:text-[color:var(--color-highlight-orange)]">
-      Read more →
+      {lang === "vi" ? "Xem chi tiết →" : "Read more →"}
     </a>
     <div class="flex gap-3 text-[color:var(--color-muted)]">
       {d.demoUrl && (
-        <a href={d.demoUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">demo</a>
+        <a href={d.demoUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">{t("meta.demo").toLowerCase().replace(" →", "")}</a>
       )}
       {d.sourceUrl && (
-        <a href={d.sourceUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">source</a>
+        <a href={d.sourceUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">{lang === "vi" ? "nguồn" : "source"}</a>
       )}
     </div>
   </footer>
