@@ -1,5 +1,6 @@
 ---
 import Layout from "~/layouts/Layout.astro";
+import { getLangFromUrl, localizePath, useTranslations, ui } from "~/lib/i18n";
 
 interface Props {
   title: string;
@@ -9,23 +10,30 @@ interface Props {
   meta?: { label: string; value: string; href?: string }[];
 }
 const { title, summary, contentType, date, meta = [] } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
 ---
 
 <Layout title={title} description={summary}>
   <article>
-    <header class="mb-8">
+    <header class="mb-10 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
       <p class="terminal text-sm mb-3">{contentType.toLowerCase().replace(" ", "-")}</p>
-      <h1 class="text-3xl md:text-4xl font-semibold">{title}</h1>
-      {summary && <p class="mt-3 text-[color:var(--color-muted)] max-w-2xl">{summary}</p>}
+      <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl">{title}</h1>
+      {summary && <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">{summary}</p>}
       <div class="mt-5 flex flex-wrap gap-2 text-xs font-mono text-[color:var(--color-muted)]">
         <span class="chip">{contentType}</span>
         {date && <span class="chip">{date}</span>}
-        {meta.map((m) => (
-          <span class="chip">
-            <span class="text-[color:var(--color-muted)]/70">{m.label}:</span>
-            {m.href ? <a href={m.href} class="text-[color:var(--color-primary)] hover:underline">{m.value}</a> : <span>{m.value}</span>}
-          </span>
-        ))}
+        {meta.map((m) => {
+          const translationKey = `meta.${m.label}`;
+          // @ts-ignore
+          const labelText = ui[lang][translationKey] || m.label;
+          return (
+            <span class="chip">
+              <span class="text-[color:var(--color-muted)]/70">{labelText}:</span>
+              {m.href ? <a href={localizePath(m.href, lang)} class="text-[color:var(--color-primary)] hover:underline">{m.value}</a> : <span>{m.value}</span>}
+            </span>
+          );
+        })}
       </div>
     </header>
     <div class="prose-lab">

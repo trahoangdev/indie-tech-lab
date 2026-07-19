@@ -1,64 +1,177 @@
 ---
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
+
 const { pathname } = Astro.url;
-const links: { href: string; label: string }[] = [
-  { href: "/lab", label: "Lab" },
-  { href: "/graveyard", label: "Graveyard" },
-  { href: "/build-logs", label: "Build Logs" },
-  { href: "/notes", label: "Notes" },
-  { href: "/tools", label: "Tools" },
-  { href: "/workflows", label: "Workflows" },
-  { href: "/decisions", label: "Decisions" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/about", label: "About" },
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const primaryLinks = [
+  { href: "/lab", label: t("nav.lab"), key: "/lab" },
+  { href: "/graveyard", label: t("nav.graveyard"), key: "/graveyard" },
+  { href: "/build-logs", label: t("nav.build-logs"), key: "/build-logs" },
+  { href: "/notes", label: t("nav.notes"), key: "/notes" },
+  { href: "/tools", label: t("nav.tools"), key: "/tools" },
 ];
-const isActive = (href: string) =>
-  href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+const secondaryLinks = [
+  { href: "/changelog", label: t("nav.changelog"), key: "/changelog" },
+  { href: "/workflows", label: t("nav.workflows"), key: "/workflows" },
+  { href: "/decisions", label: t("nav.decisions"), key: "/decisions" },
+  { href: "/case-studies", label: t("nav.case-studies"), key: "/case-studies" },
+  { href: "/about", label: t("nav.about"), key: "/about" },
+];
+
+const allLinks = [...primaryLinks, ...secondaryLinks];
+const isActive = (href: string) => {
+  const localHref = localizePath(href, lang);
+  return localHref === "/" ? pathname === "/" || pathname === "/vi" || pathname === "/vi/" : pathname.startsWith(localHref);
+};
+const isMoreActive = secondaryLinks.some((l) => isActive(l.href));
+
+const targetLang = lang === "en" ? "vi" : "en";
+const targetLangLabel = lang === "en" ? "VI" : "EN";
+const localizedSwitchPath = localizePath(pathname, targetLang);
 ---
 
-<header class="sticky top-0 z-30 backdrop-blur-md bg-[color:var(--color-bg)]/70 border-b border-[color:var(--color-border)]">
-  <div class="container-prose flex items-center justify-between gap-6 py-3">
-    <a href="/" class="flex items-center gap-2 group" aria-label="Indie Tech Lab — home">
-      <span aria-hidden="true" class="grid place-items-center size-7 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] text-[color:var(--color-primary)]">
+<header class="sticky top-0 z-30 border-b border-[color:var(--color-faded-stone)] bg-[color:var(--color-canvas-white)]/88 backdrop-blur-md">
+  <div class="container-prose flex items-center justify-between gap-6 py-4">
+    <a href={localizePath("/", lang)} class="flex items-center gap-2 group" aria-label="Indie Tech Lab — home">
+      <span aria-hidden="true" class="grid place-items-center size-9 rounded-[var(--radius-full)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] text-[color:var(--color-midnight-ink)] transition-colors group-hover:border-[color:var(--color-midnight-ink)]">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 3v6L3 21h18L15 9V3" />
           <path d="M9 3h6" />
         </svg>
       </span>
-      <span class="font-mono text-sm tracking-tight">
-        <span class="text-[color:var(--color-text)]">indie</span><span class="text-[color:var(--color-muted)]">/</span><span class="text-[color:var(--color-primary)]">tech-lab</span>
+      <span class="font-semibold tracking-[-0.03em]">
+        <span class="text-[color:var(--color-text)]">Indie</span><span class="text-[color:var(--color-muted)]"> Tech </span><span class="text-[color:var(--color-text)]">Lab</span>
       </span>
     </a>
-    <nav aria-label="Primary" class="hidden md:block">
-      <ul class="flex items-center gap-1 text-sm">
-        {links.map((l) => (
-          <li>
-            <a
-              href={l.href}
-              aria-current={isActive(l.href) ? "page" : undefined}
-              class:list={[
-                "px-2.5 py-1.5 rounded-md transition-colors",
-                isActive(l.href)
-                  ? "text-[color:var(--color-primary)] bg-[color:var(--color-surface)]"
-                  : "text-[color:var(--color-muted)] hover:text-[color:var(--color-text)] hover:bg-[color:var(--color-surface)]/60",
-              ]}
-            >{l.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    <details class="md:hidden relative">
-      <summary class="list-none cursor-pointer p-2 rounded-md border border-[color:var(--color-border)] text-[color:var(--color-muted)]" aria-label="Open menu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </summary>
-      <div class="absolute right-0 mt-2 w-56 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] shadow-xl p-2">
-        <ul class="flex flex-col text-sm">
-          {links.map((l) => (
+
+    <div class="flex items-center gap-3">
+      <nav aria-label="Primary" class="hidden md:block">
+        <ul class="flex items-center gap-1 rounded-[var(--radius-full)] border border-[color:var(--color-faded-stone)] bg-[color:var(--color-faded-stone)]/65 p-1 text-sm">
+          {primaryLinks.map((l) => (
             <li>
-              <a href={l.href} class="block px-3 py-2 rounded-md hover:bg-[color:var(--color-surface-2)]">{l.label}</a>
+              <a
+                href={localizePath(l.href, lang)}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                class:list={[
+                  "inline-flex min-h-10 items-center rounded-[var(--radius-full)] px-4 py-2 transition-colors",
+                  isActive(l.href)
+                    ? "bg-[color:var(--color-canvas-white)] text-[color:var(--color-midnight-ink)] font-medium"
+                    : "text-[color:var(--color-muted)] hover:bg-[color:var(--color-canvas-white)] hover:text-[color:var(--color-text)]",
+                ]}
+              >{l.label}</a>
             </li>
           ))}
+          <li class="relative">
+            <details class="group">
+              <summary
+                class:list={[
+                  "inline-flex min-h-10 items-center gap-1.5 cursor-pointer select-none rounded-[var(--radius-full)] px-4 py-2 transition-colors list-none [&::-webkit-details-marker]:hidden",
+                  isMoreActive
+                    ? "bg-[color:var(--color-canvas-white)] text-[color:var(--color-midnight-ink)] font-medium"
+                    : "text-[color:var(--color-muted)] hover:bg-[color:var(--color-canvas-white)] hover:text-[color:var(--color-text)]",
+                ]}
+              >
+                <span>{t("nav.more")}</span>
+                <svg class="size-3.5 transition-transform group-open:rotate-180 text-[color:var(--color-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </summary>
+              <div class="absolute right-0 mt-2 w-48 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-1.5 shadow-lg">
+                <ul class="flex flex-col gap-0.5 text-sm">
+                  {secondaryLinks.map((l) => (
+                    <li>
+                      <a
+                        href={localizePath(l.href, lang)}
+                        class:list={[
+                          "block rounded-[var(--radius-full)] px-4 py-2 transition-colors",
+                          isActive(l.href)
+                            ? "bg-[color:var(--color-off-white-sage)] text-[color:var(--color-midnight-ink)] font-medium"
+                            : "text-[color:var(--color-muted)] hover:bg-[color:var(--color-off-white-sage)] hover:text-[color:var(--color-text)]"
+                        ]}
+                      >{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </li>
         </ul>
-      </div>
-    </details>
+      </nav>
+
+      <!-- Language Selector Button -->
+      <a
+        href={localizedSwitchPath}
+        class="grid place-items-center size-9 rounded-[var(--radius-full)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] hover:border-[color:var(--color-primary)] text-[color:var(--color-muted)] hover:text-[color:var(--color-text)] transition-colors text-[10px] font-mono font-bold tracking-wider"
+        aria-label={`Switch to ${targetLang === "en" ? "English" : "Vietnamese"}`}
+      >
+        {targetLangLabel}
+      </a>
+
+      <!-- Theme Toggle Button -->
+      <button
+        id="theme-toggle"
+        class="grid place-items-center size-9 rounded-[var(--radius-full)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] hover:border-[color:var(--color-primary)] text-[color:var(--color-muted)] hover:text-[color:var(--color-text)] transition-colors cursor-pointer"
+        aria-label="Toggle theme"
+      >
+        <!-- Sun icon (shown in dark mode) -->
+        <svg class="sun-icon size-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg class="moon-icon size-4 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+
+      <details class="md:hidden relative">
+        <summary class="list-none cursor-pointer rounded-[var(--radius-full)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-3 text-[color:var(--color-muted)]" aria-label="Open menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </summary>
+        <div class="absolute right-0 mt-2 w-64 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-2 shadow-lg">
+          <ul class="flex flex-col text-sm">
+            {allLinks.map((l) => (
+              <li>
+                <a href={localizePath(l.href, lang)} class="block rounded-[var(--radius-full)] px-4 py-3 hover:bg-[color:var(--color-off-white-sage)]">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    </div>
   </div>
 </header>
+
+<script>
+  // Close dropdowns when clicking outside
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    const navDetails = document.querySelectorAll("header details");
+    navDetails.forEach((details) => {
+      if (!details.contains(target)) {
+        details.removeAttribute("open");
+      }
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      document.querySelectorAll("header details").forEach((details) => {
+        details.removeAttribute("open");
+      });
+    }
+  });
+
+  // Theme toggle script
+  const themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme-preference", isDark ? "dark" : "light");
+    });
+  }
+</script>

@@ -1,0 +1,106 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import { getLangFromUrl, localizePath } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<Layout
+  title={lang === "vi" ? "Chính sách Bảo mật" : "Privacy"}
+  description={lang === "vi" ? "Thông tin thu thập trên trang web này, và những điều không thu thập." : "What this site collects, and what it does not."}
+>
+  <article class="prose-lab">
+    <p class="terminal text-sm mb-4">cat ./privacy.mdx</p>
+    <h1 class="!mt-0 text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl">
+      {lang === "vi" ? "Bảo mật" : "Privacy"}
+    </h1>
+
+    {lang === "vi" ? (
+      <>
+        <p>
+          Trang web này là một phòng thử nghiệm công nghệ cá nhân. Nó được thiết kế tối giản có mục đích
+          và cố gắng không thu thập dữ liệu trừ khi thực sự cần thiết.
+        </p>
+
+        <h2>Những gì hiện được thu thập</h2>
+        <p>
+          Ở giai đoạn này, không có dữ liệu phân tích, cookies, pixel theo dõi hoặc mã theo dõi của bên thứ ba nào được tải.
+          Không có tài khoản. Không có bản tin. Không có bình luận.
+        </p>
+
+        <h2>Những gì có thể được thêm sau này</h2>
+        <ul>
+          <li>Phân tích lưu lượng thân thiện với quyền riêng tư (chẳng hạn như Plausible hoặc Umami) để theo dõi tổng số lượt xem trang và lượt sử dụng công cụ ẩn danh.</li>
+          <li>Đăng ký bản tin tùy chọn, đi kèm với liên kết hủy đăng ký rõ ràng, chỉ khi có đủ nội dung hữu ích để chia sẻ.</li>
+        </ul>
+        <p>
+          Nếu có bất kỳ điều chỉnh nào được thêm vào, trang này sẽ được cập nhật kèm theo mô tả rõ ràng về những gì được thu thập,
+          tại sao, và cách thức từ chối theo dõi.
+        </p>
+
+        <h2>Các công cụ xử lý dữ liệu nhập vào</h2>
+        <p>
+          Các công cụ trong <a href={localizePath("/tools", lang)}>/tools</a> chạy hoàn toàn cục bộ trên trình duyệt của bạn. Không có dữ liệu nào được gửi về máy chủ.
+        </p>
+        <h3>LaunchLens</h3>
+        <p>
+          <a href={localizePath("/tools/launchlens", lang)}>LaunchLens</a> lưu trữ điểm số ý tưởng nháp của bạn trong
+          Local Storage của trình duyệt để giữ nguyên khi bạn tải lại trang. Dữ liệu này không bao giờ rời khỏi thiết bị của bạn.
+          Bạn có thể xóa nó bất kỳ lúc nào bằng nút Reset trong công cụ, hoặc bằng cách xóa dữ liệu trang web trong trình duyệt.
+        </p>
+
+        <h2>Liên hệ</h2>
+        <p>
+          Đối với các câu hỏi về quyền riêng tư, vui lòng liên hệ qua thông tin liên lạc tại trang <a href={localizePath("/about", lang)}>Giới thiệu</a>.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          This site is a personal technology lab. It is intentionally minimal and tries not to collect
+          data unless it is necessary.
+        </p>
+
+        <h2>What is currently collected</h2>
+        <p>
+          At this stage, no analytics, cookies, tracking pixels, or third-party scripts are loaded.
+          No accounts. No newsletter. No comments.
+        </p>
+
+        <h2>What may be added later</h2>
+        <ul>
+          <li>Privacy-friendly analytics (Plausible or Umami) for aggregated page views and tool usage.</li>
+          <li>Optional newsletter, with a clear unsubscribe link, only if there is enough content to justify it.</li>
+        </ul>
+        <p>
+          If any of those are added, this page will be updated with a clear description of what is collected,
+          why, and how to opt out.
+        </p>
+
+        <h2>Tools that process input</h2>
+        <p>
+          Tools in <a href={localizePath("/tools", lang)}>/tools</a> run locally in your browser. No data is sent to any server.
+        </p>
+        <h3>LaunchLens</h3>
+        <p>
+          <a href={localizePath("/tools/launchlens", lang)}>LaunchLens</a> stores your draft scorecard in your browser's
+          Local Storage so it survives page refreshes. This data never leaves your device.
+          You can clear it at any time using the Reset button inside the tool, or by clearing
+          your browser's site data.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          For privacy questions, reach out via the contact info on the <a href={localizePath("/about", lang)}>About</a> page.
+        </p>
+      </>
+    )}
+  </article>
+</Layout>

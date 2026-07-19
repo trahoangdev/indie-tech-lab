@@ -1,0 +1,418 @@
+<section class="not-prose mt-10 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]" data-launchlens>
+  <form class="card bg-[color:var(--color-canvas-white)] p-6 md:p-8" data-launchlens-form>
+    <div class="mb-6">
+      <p class="terminal mb-3 text-xs">score ./idea</p>
+      <h2 class="text-3xl font-bold tracking-[-0.03em]">Score an idea before building</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[color:var(--color-muted)]">
+        Rate the idea across pain, audience clarity, monetization, and build difficulty. The result is saved locally in this browser.
+      </p>
+    </div>
+
+    <div class="grid gap-5">
+      <label class="grid gap-2">
+        <span class="text-sm font-medium">Idea name</span>
+        <input class="min-h-12 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] px-4 text-base outline-none transition focus:border-[color:var(--color-midnight-ink)]" name="ideaName" type="text" placeholder="LaunchLens" autocomplete="off" data-field="ideaName" />
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-medium">Short description</span>
+        <textarea class="min-h-32 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] px-4 py-3 text-base leading-relaxed outline-none transition focus:border-[color:var(--color-midnight-ink)]" name="description" placeholder="A tiny tool that helps solo builders score micro SaaS ideas before writing code." data-field="description"></textarea>
+      </label>
+
+      <div class="grid gap-4">
+        <label class="grid gap-2 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-4">
+          <span class="flex items-center justify-between gap-4 text-sm font-medium">
+            Pain level
+            <output class="font-mono text-sm" data-output="pain">3</output>
+          </span>
+          <input name="pain" type="range" min="1" max="5" value="3" data-field="pain" />
+          <span class="text-xs text-[color:var(--color-muted)]">1 = mild annoyance, 5 = urgent and repeated pain.</span>
+        </label>
+
+        <label class="grid gap-2 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-4">
+          <span class="flex items-center justify-between gap-4 text-sm font-medium">
+            Target user clarity
+            <output class="font-mono text-sm" data-output="clarity">3</output>
+          </span>
+          <input name="clarity" type="range" min="1" max="5" value="3" data-field="clarity" />
+          <span class="text-xs text-[color:var(--color-muted)]">1 = vague audience, 5 = specific reachable user.</span>
+        </label>
+
+        <label class="grid gap-2 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-4">
+          <span class="flex items-center justify-between gap-4 text-sm font-medium">
+            Monetization potential
+            <output class="font-mono text-sm" data-output="money">3</output>
+          </span>
+          <input name="money" type="range" min="1" max="5" value="3" data-field="money" />
+          <span class="text-xs text-[color:var(--color-muted)]">1 = unclear payment path, 5 = clear buyer and value.</span>
+        </label>
+
+        <label class="grid gap-2 rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-4">
+          <span class="flex items-center justify-between gap-4 text-sm font-medium">
+            Build difficulty
+            <output class="font-mono text-sm" data-output="difficulty">3</output>
+          </span>
+          <input name="difficulty" type="range" min="1" max="5" value="3" data-field="difficulty" />
+          <span class="text-xs text-[color:var(--color-muted)]">1 = weekend build, 5 = high complexity. Lower difficulty scores better.</span>
+        </label>
+      </div>
+    </div>
+  </form>
+
+  <aside class="card flex flex-col gap-6 bg-[color:var(--color-off-white-sage)] p-6 md:p-8">
+    <div>
+      <p class="terminal mb-3 text-xs">result</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-5">
+          <p class="font-mono text-xs uppercase tracking-[0.03em] text-[color:var(--color-muted)]">Total</p>
+          <p class="mt-3 text-5xl font-bold tracking-[-0.03em]" data-total>12</p>
+          <p class="mt-1 text-xs text-[color:var(--color-muted)]">out of 20</p>
+        </div>
+        <div class="rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-5">
+          <p class="font-mono text-xs uppercase tracking-[0.03em] text-[color:var(--color-muted)]">Decision</p>
+          <p class="mt-3 text-2xl font-bold tracking-[-0.03em]" data-recommendation>Validate More</p>
+        </div>
+      </div>
+      <p class="mt-5 text-sm leading-relaxed text-[color:var(--color-muted)]" data-rationale>
+        The idea has some signal, but it needs sharper validation before a full build.
+      </p>
+    </div>
+
+    <div>
+      <div class="mb-3 flex items-center justify-between gap-4">
+        <h3 class="text-lg font-bold tracking-[-0.03em]">Markdown export</h3>
+        <span class="font-mono text-xs text-[color:var(--color-muted)]" data-copy-status aria-live="polite"></span>
+      </div>
+      <textarea class="min-h-72 w-full rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-4 font-mono text-xs leading-relaxed outline-none focus:border-[color:var(--color-midnight-ink)]" readonly data-markdown></textarea>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="button-primary" data-copy>Copy Markdown</button>
+      <button type="button" class="button-ghost" data-download>Download .md</button>
+      <button type="button" class="button-ghost" data-reset>New / Reset</button>
+    </div>
+
+    <div class="border-t border-[color:var(--color-border)] pt-6 mt-2" data-history-section>
+      <h3 class="text-base font-bold tracking-[-0.02em] mb-4">Saved Scorecards</h3>
+      <div class="grid gap-3" data-history-list>
+        <!-- Dynamic list of scorecards will render here -->
+      </div>
+      <p class="text-xs text-[color:var(--color-muted)] mt-2" data-no-history>No saved scorecards yet. Name your idea to auto-save scorecard.</p>
+    </div>
+  </aside>
+</section>
+
+<script>
+  const LIST_STORAGE_KEY = "launchlens-scorecards-list";
+  const ACTIVE_STORAGE_KEY = "launchlens-active-id";
+  const root = document.querySelector("[data-launchlens]");
+
+  if (root) {
+    const fields = {
+      ideaName: root.querySelector("[data-field='ideaName']"),
+      description: root.querySelector("[data-field='description']"),
+      pain: root.querySelector("[data-field='pain']"),
+      clarity: root.querySelector("[data-field='clarity']"),
+      money: root.querySelector("[data-field='money']"),
+      difficulty: root.querySelector("[data-field='difficulty']"),
+    };
+
+    const outputs = {
+      pain: root.querySelector("[data-output='pain']"),
+      clarity: root.querySelector("[data-output='clarity']"),
+      money: root.querySelector("[data-output='money']"),
+      difficulty: root.querySelector("[data-output='difficulty']"),
+      total: root.querySelector("[data-total]"),
+      recommendation: root.querySelector("[data-recommendation]"),
+      rationale: root.querySelector("[data-rationale]"),
+      markdown: root.querySelector("[data-markdown]"),
+      copyStatus: root.querySelector("[data-copy-status]"),
+      historyList: root.querySelector("[data-history-list]"),
+      noHistory: root.querySelector("[data-no-history]"),
+    };
+
+    const RECOMMENDATION_COLORS = {
+      Build: {
+        color: "var(--color-status-live-text)",
+        bg: "var(--color-status-live-bg)",
+        border: "var(--color-status-live-border)"
+      },
+      "Validate More": {
+        color: "var(--color-status-building-text)",
+        bg: "var(--color-status-building-bg)",
+        border: "var(--color-status-building-border)"
+      },
+      Kill: {
+        color: "var(--color-status-failed-text)",
+        bg: "var(--color-status-failed-bg)",
+        border: "var(--color-status-failed-border)"
+      }
+    };
+
+    let activeId = null;
+    let scorecards = [];
+
+    const generateId = () => "scorecard-" + Date.now() + "-" + Math.random().toString(36).substr(2, 9);
+    const getValue = (key, fallback = "") => fields[key]?.value || fallback;
+    const getNumber = (key) => Number(getValue(key, "3"));
+
+    function getScore() {
+      const pain = getNumber("pain");
+      const clarity = getNumber("clarity");
+      const money = getNumber("money");
+      const difficulty = getNumber("difficulty");
+      const difficultyScore = 6 - difficulty;
+      const total = pain + clarity + money + difficultyScore;
+
+      if (total >= 16 && pain >= 4 && clarity >= 4) {
+        return {
+          total,
+          recommendation: "Build",
+          rationale: "The idea has strong pain, a clear user, and manageable scope. Build a tiny validation MVP.",
+        };
+      }
+
+      if (total <= 9 || pain <= 2) {
+        return {
+          total,
+          recommendation: "Kill",
+          rationale: "The current signal is weak. Kill or rewrite the idea before spending build time.",
+        };
+      }
+
+      return {
+        total,
+        recommendation: "Validate More",
+        rationale: "The idea has some signal, but it needs sharper validation before a full build.",
+      };
+    }
+
+    function getMarkdown(score) {
+      const ideaName = getValue("ideaName", "Untitled idea").trim() || "Untitled idea";
+      const description = getValue("description", "No description yet.").trim() || "No description yet.";
+      const difficulty = getNumber("difficulty");
+      const difficultyScore = 6 - difficulty;
+
+      return [
+        `# LaunchLens score: ${ideaName}`,
+        "",
+        `**Description:** ${description}`,
+        "",
+        "## Scores",
+        "",
+        `- Pain level: ${getNumber("pain")}/5`,
+        `- Target user clarity: ${getNumber("clarity")}/5`,
+        `- Monetization potential: ${getNumber("money")}/5`,
+        `- Build difficulty: ${difficulty}/5`,
+        `- Build simplicity score: ${difficultyScore}/5`,
+        "",
+        `**Total:** ${score.total}/20`,
+        `**Recommendation:** ${score.recommendation}`,
+        "",
+        "## Rationale",
+        "",
+        score.rationale,
+        "",
+        "## Next step",
+        "",
+        score.recommendation === "Build"
+          ? "Define the smallest validation MVP and ship it in 3-7 days."
+          : score.recommendation === "Kill"
+            ? "Stop this version of the idea or rewrite the core assumption."
+            : "Interview the target user, test willingness to pay, or narrow the use case.",
+      ].join("\n");
+    }
+
+    function saveState() {
+      const ideaName = getValue("ideaName").trim();
+      const score = getScore();
+      
+      if (!ideaName) return;
+
+      if (!activeId) {
+        activeId = generateId();
+        localStorage.setItem(ACTIVE_STORAGE_KEY, activeId);
+      }
+
+      const scorecard = {
+        id: activeId,
+        ideaName,
+        description: getValue("description").trim(),
+        pain: getNumber("pain"),
+        clarity: getNumber("clarity"),
+        money: getNumber("money"),
+        difficulty: getNumber("difficulty"),
+        total: score.total,
+        recommendation: score.recommendation,
+        updatedAt: new Date().toISOString(),
+      };
+
+      const index = scorecards.findIndex((s) => s.id === activeId);
+      if (index >= 0) {
+        scorecards[index] = scorecard;
+      } else {
+        scorecards.push(scorecard);
+      }
+
+      localStorage.setItem(LIST_STORAGE_KEY, JSON.stringify(scorecards));
+      renderHistory();
+    }
+
+    function loadState() {
+      try {
+        scorecards = JSON.parse(localStorage.getItem(LIST_STORAGE_KEY) || "[]");
+        if (!Array.isArray(scorecards)) scorecards = [];
+      } catch {
+        scorecards = [];
+      }
+
+      activeId = localStorage.getItem(ACTIVE_STORAGE_KEY);
+      const activeCard = scorecards.find((s) => s.id === activeId);
+
+      if (activeCard) {
+        fields.ideaName.value = activeCard.ideaName || "";
+        fields.description.value = activeCard.description || "";
+        fields.pain.value = String(activeCard.pain ?? 3);
+        fields.clarity.value = String(activeCard.clarity ?? 3);
+        fields.money.value = String(activeCard.money ?? 3);
+        fields.difficulty.value = String(activeCard.difficulty ?? 3);
+      } else {
+        activeId = null;
+        localStorage.removeItem(ACTIVE_STORAGE_KEY);
+      }
+    }
+
+    function loadScorecard(id) {
+      const item = scorecards.find((s) => s.id === id);
+      if (!item) return;
+
+      activeId = id;
+      localStorage.setItem(ACTIVE_STORAGE_KEY, id);
+
+      fields.ideaName.value = item.ideaName || "";
+      fields.description.value = item.description || "";
+      fields.pain.value = String(item.pain ?? 3);
+      fields.clarity.value = String(item.clarity ?? 3);
+      fields.money.value = String(item.money ?? 3);
+      fields.difficulty.value = String(item.difficulty ?? 3);
+
+      render();
+    }
+
+    function deleteScorecard(id) {
+      scorecards = scorecards.filter((s) => s.id !== id);
+      localStorage.setItem(LIST_STORAGE_KEY, JSON.stringify(scorecards));
+
+      if (activeId === id) {
+        activeId = null;
+        localStorage.removeItem(ACTIVE_STORAGE_KEY);
+        fields.ideaName.value = "";
+        fields.description.value = "";
+        fields.pain.value = "3";
+        fields.clarity.value = "3";
+        fields.money.value = "3";
+        fields.difficulty.value = "3";
+      }
+
+      render();
+    }
+
+    function renderHistory() {
+      if (!outputs.historyList) return;
+      outputs.historyList.innerHTML = "";
+
+      const sorted = [...scorecards].sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+
+      if (sorted.length === 0) {
+        outputs.noHistory?.classList.remove("hidden");
+        return;
+      } else {
+        outputs.noHistory?.classList.add("hidden");
+      }
+
+      sorted.forEach((item) => {
+        const colors = RECOMMENDATION_COLORS[item.recommendation] || RECOMMENDATION_COLORS["Validate More"];
+        const card = document.createElement("div");
+        card.className = "flex flex-col gap-2 rounded-[var(--radius-2xl)] border p-4 transition-all " + 
+          (activeId === item.id 
+            ? "border-[color:var(--color-accent)] bg-[color:var(--color-surface-2)]" 
+            : "border-[color:var(--color-border)] bg-[color:var(--color-canvas-white)] hover:border-[color:var(--color-primary)]");
+        
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0 flex-1">
+              <h4 class="font-bold text-sm tracking-[-0.02em] truncate text-[color:var(--color-text)]">${item.ideaName || "Untitled idea"}</h4>
+              <p class="text-xs text-[color:var(--color-muted)] mt-1 line-clamp-2">${item.description || "No description."}</p>
+            </div>
+            <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[9px] font-mono uppercase tracking-[0.03em] shrink-0" style="color:${colors.color}; background:${colors.bg}; border-color:${colors.border}; line-height:1.2;">
+              ${item.recommendation}
+            </span>
+          </div>
+          <div class="flex items-center justify-between border-t border-[color:var(--color-border)] pt-2.5 mt-1 text-xs">
+            <span class="font-mono text-[color:var(--color-muted)]">Score: <strong class="text-[color:var(--color-text)]">${item.total}/20</strong></span>
+            <div class="flex gap-2">
+              <button type="button" class="text-[color:var(--color-primary)] hover:underline font-medium cursor-pointer" data-load-id="${item.id}">Load</button>
+              <button type="button" class="text-[color:var(--color-danger)] hover:underline font-medium cursor-pointer" data-delete-id="${item.id}">Delete</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(`[data-load-id="${item.id}"]`)?.addEventListener("click", () => loadScorecard(item.id));
+        card.querySelector(`[data-delete-id="${item.id}"]`)?.addEventListener("click", () => deleteScorecard(item.id));
+
+        outputs.historyList.appendChild(card);
+      });
+    }
+
+    function render() {
+      const score = getScore();
+      outputs.pain.textContent = String(getNumber("pain"));
+      outputs.clarity.textContent = String(getNumber("clarity"));
+      outputs.money.textContent = String(getNumber("money"));
+      outputs.difficulty.textContent = String(getNumber("difficulty"));
+      outputs.total.textContent = String(score.total);
+      outputs.recommendation.textContent = score.recommendation;
+      outputs.rationale.textContent = score.rationale;
+      outputs.markdown.value = getMarkdown(score);
+      
+      saveState();
+      renderHistory();
+    }
+
+    Object.values(fields).forEach((field) => field?.addEventListener("input", render));
+
+    root.querySelector("[data-copy]")?.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(outputs.markdown.value);
+      outputs.copyStatus.textContent = "Copied";
+      window.setTimeout(() => {
+        outputs.copyStatus.textContent = "";
+      }, 1800);
+    });
+
+    root.querySelector("[data-download]")?.addEventListener("click", () => {
+      const ideaName = getValue("ideaName", "launchlens-score").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "launchlens-score";
+      const blob = new Blob([outputs.markdown.value], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${ideaName}.md`;
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    root.querySelector("[data-reset]")?.addEventListener("click", () => {
+      activeId = null;
+      localStorage.removeItem(ACTIVE_STORAGE_KEY);
+      fields.ideaName.value = "";
+      fields.description.value = "";
+      fields.pain.value = "3";
+      fields.clarity.value = "3";
+      fields.money.value = "3";
+      fields.difficulty.value = "3";
+      render();
+    });
+
+    loadState();
+    render();
+  }
+</script>

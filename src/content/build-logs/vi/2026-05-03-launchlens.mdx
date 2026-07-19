@@ -1,0 +1,37 @@
+---
+title: "LaunchLens · Ngày 0 — Lựa chọn ý tưởng và chốt phạm vi"
+contentType: "Build Log"
+project: "vi/launchlens"
+day: 0
+date: "2026-05-03"
+createdAt: "2026-05-03"
+updatedAt: "2026-05-03"
+summary: "Chọn LaunchLens làm công cụ đầu tiên. Xác định bản MVP không đăng nhập, ưu tiên cục bộ với quy trình chấm điểm trong 60 giây."
+tags: ["build-log", "launchlens"]
+featured: false
+lifecycle: "Published"
+---
+
+## Mục tiêu
+
+Chọn công cụ nhỏ đầu tiên của phòng thử nghiệm và khóa phạm vi MVP của nó trước khi viết mã nguồn.
+
+## Những gì tôi đã thực hiện
+
+- Quyết định xây dựng LaunchLens trước StackPicker vì kết quả đầu ra của nó (báo cáo điểm dưới dạng Markdown) phục vụ trực tiếp cho quá trình hoạt động của phòng thử nghiệm. Mọi thử nghiệm tiếp theo sẽ được chấm điểm bằng công cụ này.
+- Viết phạm vi MVP: 4 đầu vào, 4 điểm số thành phần, 1 lời khuyên khuyên dùng và 1 tính năng xuất bản.
+- Chọn stack công nghệ: Astro + TypeScript + Tailwind + Local Storage. Không có backend, không đăng nhập tài khoản, không cơ sở dữ liệu.
+
+## Những gì đã cắt giảm
+
+- Phạm vi ban đầu có 8 câu hỏi khảo sát. Đã cắt giảm xuống còn 4 câu sau khi đọc kỹ lại nguyên tắc "Xây dựng nhỏ gọn" của phòng thử nghiệm.
+- Suýt nữa đã thêm cơ sở dữ liệu Supabase "để phòng hờ". Đã loại bỏ hoàn toàn trước khi cài đặt bất kỳ gói package nào.
+
+## Bài học rút ra
+
+- Phiên bản mạnh mẽ nhất của một công cụ nhỏ là phiên bản chạy ngay trong trình duyệt mà không cần tài khoản, đồng thời tạo ra một kết quả đầu ra có thể sao chép nhanh chóng.
+- Việc viết phạm vi MVP trước khi bắt đầu commit đầu tiên giúp loại bỏ 50% thời gian lan man không cần thiết.
+
+## Bước tiếp theo
+
+Ngày 1: xây dựng giao diện quy trình câu hỏi dưới dạng một trang đơn duy nhất, không định tuyến, không quản lý state phức tạp. Chỉ là một biểu mẫu form và một thẻ kết quả.

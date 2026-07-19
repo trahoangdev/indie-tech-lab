@@ -1,0 +1,192 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import ProjectCard from "~/components/ProjectCard.astro";
+import ContentList from "~/components/ContentList.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const allProjects = (await getCollection("projects")).filter(isPublicEntry);
+
+// Filter by locale:
+// English: matches entries that do NOT start with 'vi/'
+// Vietnamese: matches entries that start with 'vi/'
+const projects = allProjects
+  .filter((p) => (lang === "vi" ? p.slug.startsWith("vi/") : !p.slug.startsWith("vi/")))
+  .sort((a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? ""));
+
+const featured = projects.filter((p) => p.data.featured).slice(0, 3);
+const showcase = featured.length > 0 ? featured : projects.slice(0, 3);
+const grave = projects.filter((p) => ["Failed", "Killed"].includes(p.data.status)).slice(0, 3);
+
+const allBuildLogs = (await getCollection("build-logs")).filter(isPublicEntry);
+const buildLogs = allBuildLogs
+  .filter((l) => (lang === "vi" ? l.slug.startsWith("vi/") : !l.slug.startsWith("vi/")))
+  .sort((a, b) => (b.data.date ?? "").localeCompare(a.data.date ?? ""))
+  .slice(0, 4);
+
+const allDecisions = (await getCollection("decisions")).filter(isPublicEntry);
+const decisions = allDecisions
+  .filter((d) => (lang === "vi" ? d.slug.startsWith("vi/") : !d.slug.startsWith("vi/")))
+  .slice(0, 3);
+
+const allTools = (await getCollection("tools")).filter(isPublicEntry);
+const tools = allTools
+  .filter((t) => (lang === "vi" ? t.slug.startsWith("vi/") : !t.slug.startsWith("vi/")))
+  .sort((a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? ""))
+  .slice(0, 3);
+
+const allNotes = (await getCollection("notes")).filter(isPublicEntry);
+const notes = allNotes
+  .filter((n) => (lang === "vi" ? n.slug.startsWith("vi/") : !n.slug.startsWith("vi/")))
+  .sort((a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? ""))
+  .slice(0, 3);
+
+const counts = {
+  total: projects.length,
+  building: projects.filter((p) => p.data.status === "Building").length,
+  live: projects.filter((p) => p.data.status === "Live").length,
+  graveyard: projects.filter((p) => ["Failed", "Killed"].includes(p.data.status)).length,
+};
+
+// Simple helper to remove the locale directory prefix for routing slugs
+const cleanSlug = (slug: string) => slug.startsWith("vi/") ? slug.replace("vi/", "") : slug;
+---
+
+<Layout title="Indie Tech Lab">
+  <section class="relative grid gap-12 pb-16 pt-4 md:grid-cols-[1.05fr_0.95fr] md:pb-24 md:pt-8">
+    <div>
+      <p class="terminal mb-6 text-sm">{t("home.whoami")}</p>
+      <h1 class="max-w-3xl text-5xl font-bold leading-[1.02] tracking-[-0.03em] md:text-[60px] text-[color:var(--color-text)]">
+        {t("home.title")}
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">
+        {t("home.desc")}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={localizePath("/lab", lang)} class="button-primary">
+          {t("home.explore")}
+        </a>
+        <a href={localizePath("/graveyard", lang)} class="button-ghost">
+          {t("home.visit")}
+        </a>
+      </div>
+    </div>
+
+    <dl class="grid grid-cols-2 gap-3 self-end">
+      {[
+        { k: t("home.stats.experiments"), v: counts.total },
+        { k: t("home.stats.building"), v: counts.building },
+        { k: t("home.stats.live"), v: counts.live },
+        { k: t("home.stats.graveyard"), v: counts.graveyard },
+      ].map((s) => (
+        <div class="card p-7">
+          <dt class="text-xs font-mono uppercase tracking-wider text-[color:var(--color-muted)]">{s.k}</dt>
+          <dd class="mt-4 text-5xl font-bold tracking-[-0.03em] text-[color:var(--color-text)]">{s.v}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="border-t border-[color:var(--color-soft-concrete)] py-16">
+    <div class="flex items-baseline justify-between mb-6">
+      <h2 class="text-3xl font-bold tracking-[-0.03em] text-[color:var(--color-text)]">{t("home.featured")}</h2>
+      <a href={localizePath("/lab", lang)} class="button-ghost text-sm">{t("home.see-all")}</a>
+    </div>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+      {showcase.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section class="grid gap-10 border-t border-[color:var(--color-soft-concrete)] py-16 md:grid-cols-2">
+    <div>
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="text-3xl font-bold tracking-[-0.03em] text-[color:var(--color-text)]">{t("home.recent-logs")}</h2>
+        <a href={localizePath("/build-logs", lang)} class="button-ghost text-sm">{t("home.all-logs")}</a>
+      </div>
+      <ContentList
+        items={buildLogs.map((l) => ({
+          title: l.data.title,
+          href: localizePath(`/build-logs/${cleanSlug(l.slug)}`, lang),
+          summary: l.data.summary,
+          date: l.data.date,
+          meta: `→ ${l.data.project}${l.data.day != null ? ` · ${t("meta.day")} ${l.data.day}` : ""}`,
+        }))}
+        empty={t("list.empty.logs")}
+      />
+    </div>
+    <div>
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="text-3xl font-bold tracking-[-0.03em] text-[color:var(--color-text)]">{t("home.tech-decisions")}</h2>
+        <a href={localizePath("/decisions", lang)} class="button-ghost text-sm">{t("home.all-decisions")}</a>
+      </div>
+      <ContentList
+        items={decisions.map((d) => ({
+          title: d.data.title,
+          href: localizePath(`/decisions/${cleanSlug(d.slug)}`, lang),
+          summary: d.data.summary,
+          date: d.data.updatedAt,
+        }))}
+        empty={t("list.empty.decisions")}
+      />
+    </div>
+  </section>
+
+  {tools.length > 0 && (
+    <section class="border-t border-[color:var(--color-soft-concrete)] py-16">
+      <div class="flex items-baseline justify-between mb-6">
+        <h2 class="text-3xl font-bold tracking-[-0.03em] text-[color:var(--color-text)]">{t("home.tiny-tools")}</h2>
+        <a href={localizePath("/tools", lang)} class="button-ghost text-sm">{t("home.all-tools")}</a>
+      </div>
+      <ContentList
+        items={tools.map((tItem) => ({
+          title: tItem.data.title,
+          href: localizePath(`/tools/${cleanSlug(tItem.slug)}`, lang),
+          summary: tItem.data.summary,
+          date: tItem.data.updatedAt,
+        }))}
+        empty={t("list.empty.tools")}
+      />
+    </section>
+  )}
+
+  {notes.length > 0 && (
+    <section class="border-t border-[color:var(--color-soft-concrete)] py-16">
+      <div class="flex items-baseline justify-between mb-6">
+        <h2 class="text-3xl font-bold tracking-[-0.03em] text-[color:var(--color-text)]">{t("home.tech-notes")}</h2>
+        <a href={localizePath("/notes", lang)} class="button-ghost text-sm">{t("home.all-notes")}</a>
+      </div>
+      <ContentList
+        items={notes.map((n) => ({
+          title: n.data.title,
+          href: localizePath(`/notes/${cleanSlug(n.slug)}`, lang),
+          summary: n.data.summary,
+          date: n.data.updatedAt,
+        }))}
+        empty={t("list.empty.notes")}
+      />
+    </section>
+  )}
+
+  {grave.length > 0 && (
+    <section class="border-t border-[color:var(--color-soft-concrete)] py-16">
+      <div class="flex items-baseline justify-between mb-6">
+        <h2 class="text-3xl font-bold tracking-[-0.03em] text-[color:var(--color-text)]">{t("home.from-graveyard")}</h2>
+        <a href={localizePath("/graveyard", lang)} class="button-ghost text-sm">{t("home.all-entries")}</a>
+      </div>
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {grave.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+  )}
+</Layout>

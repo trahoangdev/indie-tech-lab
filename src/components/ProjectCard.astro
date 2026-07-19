@@ -2,44 +2,56 @@
 import type { CollectionEntry } from "astro:content";
 import StatusBadge from "./StatusBadge.astro";
 import TagList from "./TagList.astro";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
 
 interface Props {
   project: CollectionEntry<"projects">;
 }
 const { project } = Astro.props;
 const d = project.data;
-const href = `/lab/${project.slug}`;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+// Calculate target slug without vi/ folder prefix for clean routing
+const baseSlug = project.slug.startsWith("vi/") ? project.slug.replace("vi/", "") : project.slug;
+const href = localizePath(`/lab/${baseSlug}`, lang);
 ---
 
-<article class="card p-5 flex flex-col gap-3 h-full">
+<article
+  class="card flex h-full flex-col gap-5 p-7"
+  data-project-card
+  data-status={d.status}
+  data-type={d.type}
+  data-stack={d.stack.join("|")}
+  data-search={`${d.title} ${d.summary} ${d.type} ${d.stack.join(" ")}`.toLowerCase()}
+>
   <header class="flex items-start justify-between gap-3">
     <div class="min-w-0">
       <a href={href} class="block group">
-        <h3 class="text-lg font-semibold text-[color:var(--color-text)] group-hover:text-[color:var(--color-primary)] transition-colors truncate">
+        <h3 class="truncate text-2xl font-medium tracking-[-0.03em] text-[color:var(--color-text)] transition-colors group-hover:text-[color:var(--color-highlight-orange)]">
           {d.title}
         </h3>
       </a>
-      <p class="terminal text-xs mt-1">{d.type}</p>
+      <p class="terminal mt-2 text-xs">{d.type}</p>
     </div>
     <StatusBadge status={d.status} />
   </header>
 
-  <p class="text-sm text-[color:var(--color-muted)] leading-relaxed line-clamp-3">
+  <p class="line-clamp-3 text-base leading-relaxed text-[color:var(--color-muted)]">
     {d.summary}
   </p>
 
   {d.stack.length > 0 && <TagList items={d.stack} />}
 
-  <footer class="mt-auto pt-3 border-t border-[color:var(--color-border)] flex items-center justify-between text-xs">
-    <a href={href} class="text-[color:var(--color-primary)] hover:underline underline-offset-4">
-      Read more →
+  <footer class="mt-auto flex items-center justify-between border-t border-[color:var(--color-soft-concrete)] pt-5 text-sm">
+    <a href={href} class="font-medium text-[color:var(--color-primary)] hover:text-[color:var(--color-highlight-orange)]">
+      {lang === "vi" ? "Xem chi tiết →" : "Read more →"}
     </a>
     <div class="flex gap-3 text-[color:var(--color-muted)]">
       {d.demoUrl && (
-        <a href={d.demoUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">demo</a>
+        <a href={d.demoUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">{t("meta.demo").toLowerCase().replace(" →", "")}</a>
       )}
       {d.sourceUrl && (
-        <a href={d.sourceUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">source</a>
+        <a href={d.sourceUrl} target="_blank" rel="noopener" class="hover:text-[color:var(--color-text)]">{lang === "vi" ? "nguồn" : "source"}</a>
       )}
     </div>
   </footer>

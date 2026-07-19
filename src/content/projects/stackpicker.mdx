@@ -1,34 +1,37 @@
 ---
 title: "StackPicker"
 contentType: "Experiment"
-status: "Idea"
+status: "Building"
 type: "Developer Tool"
-stack: ["React", "Tailwind"]
+stack: ["Astro", "TypeScript", "Tailwind"]
 createdAt: "2026-05-03"
-startedAt: null
-updatedAt: "2026-05-03"
-buildTime: "3 days"
+startedAt: "2026-05-04"
+updatedAt: "2026-05-04"
+buildTime: "2 days"
 targetUsers: ["Beginner Developer", "Solo Builder"]
 demoUrl: null
 sourceUrl: null
 summary: "A wizard that recommends a tech stack based on project needs and constraints."
 tags: ["tech-decisions", "wizard"]
-featured: false
+featured: true
 failureAnalysis: null
 lifecycle: "Published"
 ---
 
-StackPicker is currently an idea. The bet: many beginners get stuck at
-"which stack should I use?" and a 5-question wizard could resolve 80% of
-those decisions in under a minute.
+StackPicker is now in active development. Day 1 shipped the MVP: a 5-question wizard that outputs a recommended tech stack with trade-off notes and Markdown export.
 
-## Planned shape
+## What was built (Day 1)
 
-- Question flow: type of app, experience level, auth need, data need, deploy preference.
-- Output: a recommended stack with one-line reasons and trade-offs.
-- Cross-link to relevant entries in [/decisions](/decisions).
+- 5-step question wizard: project type, auth needs, data storage, experience level, deploy preference.
+- Recommendation engine with context-aware stack suggestions.
+- Trade-off notes based on experience level.
+- Local Storage persistence for last result.
+- Markdown export for README/planning docs.
+- Titan-style UI with smooth transitions.
 
-## Why this is still `Idea`
+## What's next
 
-No build progress. Real work has not started. The status will move to
-`Building` only when there is a working prototype on Day 0.
+- Add more project type variants (mobile, desktop CLI).
+- Add link to relevant tech decisions in results.
+- Gather feedback from real users.
+- Consider adding "I already use X" constraints.

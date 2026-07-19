@@ -1,0 +1,51 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import ContentList from "~/components/ContentList.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const allNotes = (await getCollection("notes")).filter(isPublicEntry);
+const notes = allNotes
+  .filter((n) => (lang === "vi" ? n.slug.startsWith("vi/") : !n.slug.startsWith("vi/")))
+  .sort((a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? ""));
+
+const cleanSlug = (slug: string) => slug.startsWith("vi/") ? slug.replace("vi/", "") : slug;
+---
+
+<Layout
+  title={lang === "vi" ? "Ghi chú Kỹ thuật" : "Tech Notes"}
+  description={lang === "vi" ? "Các bài học kỹ thuật thực tế được đúc rút trong quá trình xây dựng sản phẩm." : "Practical technical lessons discovered while building."}
+>
+  <header class="mb-12 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
+    <p class="terminal text-sm mb-3">grep -r lesson ./notes</p>
+    <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl text-[color:var(--color-text)]">
+      {lang === "vi" ? "Ghi chú Kỹ thuật" : "Tech Notes"}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">
+      {lang === "vi"
+        ? "Ghi chú ngắn gọn, thực tế đúc rút từ công việc thực tế. Không giáo điều hướng dẫn lý thuyết."
+        : "Short, practical notes grounded in real work. No abstract tutorials."}
+    </p>
+  </header>
+  <ContentList
+    searchable={true}
+    items={notes.map((n) => ({
+      title: n.data.title,
+      href: localizePath(`/notes/${cleanSlug(n.slug)}`, lang),
+      summary: n.data.summary,
+      date: n.data.updatedAt,
+    }))}
+    empty={t("list.empty.notes")}
+  />
+</Layout>

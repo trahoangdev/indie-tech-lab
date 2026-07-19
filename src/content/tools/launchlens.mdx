@@ -3,11 +3,16 @@ title: "LaunchLens"
 contentType: "Tool"
 project: "launchlens"
 createdAt: "2026-05-03"
-updatedAt: "2026-05-03"
-summary: "Draft page for the LaunchLens idea scoring tool. Not public until the MVP exists."
+updatedAt: "2026-05-04"
+summary: "A local-first idea scoring tool that recommends whether to build, validate more, or kill a micro SaaS idea."
 tags: ["launchlens", "idea-scoring"]
-featured: false
-lifecycle: "Draft"
+featured: true
+lifecycle: "Published"
 ---
 
-LaunchLens is being built. This tool page remains a draft until the MVP is usable.
+import LaunchLensTool from "~/components/tools/LaunchLensTool.astro";
+
+LaunchLens helps score a micro SaaS or tiny product idea before spending build time.
+It is intentionally local-first: no login, no backend, and no data leaves the browser.
+
+<LaunchLensTool />

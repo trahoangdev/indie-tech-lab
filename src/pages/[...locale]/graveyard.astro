@@ -1,0 +1,47 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import ProjectCard from "~/components/ProjectCard.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslations } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const allProjects = (await getCollection("projects")).filter(isPublicEntry);
+const projects = allProjects
+  .filter((p) => (lang === "vi" ? p.slug.startsWith("vi/") : !p.slug.startsWith("vi/")))
+  .filter((p) => p.data.status === "Failed" || p.data.status === "Killed")
+  .sort((a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? ""));
+---
+
+<Layout
+  title={lang === "vi" ? "Nghĩa địa sản phẩm" : "Graveyard"}
+  description={lang === "vi" ? "Các thử nghiệm thất bại hoặc bị đóng lại — kèm theo bài học rút kinh nghiệm." : "Failed and killed experiments — each with a public post-mortem."}
+>
+  <header class="mb-12 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
+    <p class="terminal text-sm mb-3 text-[color:var(--color-danger)]/80">cat ./graveyard/*.mdx</p>
+    <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl text-[color:var(--color-text)]">
+      {lang === "vi" ? "Nghĩa địa sản phẩm" : "The Graveyard"}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">
+      {lang === "vi"
+        ? "Những dự án đã thất bại hoặc bị chủ động đóng lại. Mỗi dự án đều đi kèm một bài phân tích thất bại công khai để biến sai lầm thành tài sản kinh nghiệm quý giá."
+        : "Projects that failed or were intentionally killed. Each one gets a public post-mortem so the failure becomes an asset."}
+    </p>
+  </header>
+  {projects.length === 0 ? (
+    <p class="terminal text-sm text-[color:var(--color-muted)]">{t("list.empty.graveyard")}</p>
+  ) : (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  )}
+</Layout>

@@ -1,0 +1,57 @@
+---
+title: "Tại sao Indie Tech Lab sử dụng Astro + MDX + Tailwind"
+contentType: "Tech Decision"
+decision: "Sử dụng Astro + MDX + Tailwind cho phòng thử nghiệm; tạm hoãn Next.js cho đến khi có lý do thực sự cần thiết."
+createdAt: "2026-05-03"
+updatedAt: "2026-05-03"
+summary: "Astro + MDX là stack gọn nhẹ nhất đáp ứng mục tiêu ưu tiên nội dung, hiệu năng cao và SEO của phòng thử nghiệm mà không tốn chi phí vận hành máy chủ."
+tags: ["tech-decisions", "astro", "mdx"]
+featured: false
+lifecycle: "Published"
+---
+
+## Bối cảnh
+
+Phòng thử nghiệm là một trang web cá nhân tập trung chủ yếu vào nội dung: các thử nghiệm, nhật ký xây dựng, ghi chú, công cụ nhỏ, quy trình AI, quyết định và phân tích case study. Trang web không cần đăng nhập, không có dữ liệu người dùng dùng chung, không có tính năng thời gian thực. Chi phí hosting phải miễn phí hoặc rất rẻ và điểm hiệu năng Lighthouse phải đạt ≥ 95 ở các trang nội dung.
+
+## Các lựa chọn đã cân nhắc
+
+- **Astro + MDX + Tailwind** — Ưu tiên hiển thị tĩnh (static-first), quản lý content collections tối ưu bằng Zod schemas, hỗ trợ MDX, và mặc định không sinh mã Javascript trên trình duyệt.
+- **Next.js + MDX + Tailwind** — Trải nghiệm lập trình tương tự nhưng có độ trễ do xử lý phía máy chủ (SSR overhead) và dung lượng mã Javascript gửi xuống client lớn hơn.
+- **HTML/CSS thuần** — Tốc độ nhanh nhất, nhưng mọi liên kết chéo, sitemap và lược đồ dữ liệu đều phải tự viết bằng tay.
+- **Notion/Obsidian publish** — Viết nội dung nhanh nhất, nhưng không có quyền kiểm soát cấu trúc dữ liệu, thẻ tags hoặc hệ thống routing.
+
+## Lựa chọn được phê duyệt
+
+**Astro + MDX + Tailwind.**
+
+## Lý do lựa chọn
+
+- Ưu tiên nội dung: Content collections kết hợp với Zod schemas giúp bắt buộc định dạng siêu dữ liệu ngay lúc build dự án.
+- Mặc định không sinh mã JS (Zero JS by default) giúp dung lượng trang web nén dưới 75 KB gzipped.
+- MDX cho phép trang thông tin dự án pha trộn mượt mà giữa tài liệu hướng dẫn, mã nguồn và các khối giao diện tương tác trực tiếp mà không cần cấu hình framework nặng nề.
+- Kết quả build tĩnh có thể được triển khai hoàn toàn miễn phí trên bất kỳ nền tảng tĩnh nào (Cloudflare Pages, Netlify, Vercel).
+- Soạn thảo bằng Markdown và frontmatter khớp hoàn toàn với thói quen viết tài liệu của tôi.
+
+## Đánh đổi
+
+- Không hỗ trợ logic động phía máy chủ theo cách mặc định. Bất kỳ tính năng động nào đều phải viết bằng JS client-side (Astro islands) hoặc chuyển sang một công cụ có backend độc lập sau này.
+- Các component Astro không phải là React; một số thư viện React component sẽ không dùng trực tiếp được hoặc cần thêm bộ adapter thích hợp.
+- Các công cụ tương tác nặng (như dashboard điều khiển) cuối cùng sẽ cần chuyển đổi sang một framework ứng dụng web thực thụ.
+
+## Áp dụng khi
+
+- Dự án ưu tiên nội dung chữ đi kèm tương tác mức độ nhẹ.
+- Các tiêu chuẩn về SEO và tốc độ tải trang là bắt buộc.
+- Chưa có nhu cầu lưu trữ cơ sở dữ liệu (database) ở giai đoạn đầu tiên.
+- Tác giả quen thuộc với việc viết tài liệu bằng Markdown / MDX.
+
+## Tránh áp dụng khi
+
+- Sản phẩm là một bảng điều khiển có đăng nhập cho người dùng.
+- Hầu hết giá trị của sản phẩm phụ thuộc vào dữ liệu động được render phía máy chủ.
+- Đội ngũ dự án cần một giao diện CMS đồ họa cho những người viết bài không chuyên về kỹ thuật.
+
+## Khuyên dùng cuối cùng
+
+Bắt đầu bằng Astro + MDX. Chỉ chuyển sang Next.js khi một công cụ cụ thể bên trong phòng thử nghiệm thực sự yêu cầu xác thực người dùng, server actions, hoặc cơ sở dữ liệu lưu thông tin người dùng — và ngay cả khi đó, hãy tách biệt công cụ đó thành một ứng dụng phụ độc lập, chứ không viết lại toàn bộ phòng thử nghiệm.

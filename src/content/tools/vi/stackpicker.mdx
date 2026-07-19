@@ -1,0 +1,33 @@
+---
+title: "StackPicker"
+contentType: "Tool"
+summary: "Trả lời 5 câu hỏi để nhận khuyên dùng stack công nghệ tương ứng cho dự án của bạn."
+createdAt: "2026-05-04"
+updatedAt: "2026-05-04"
+lifecycle: "Published"
+tags: ["tech-decisions", "wizard", "stack"]
+featured: true
+project: "vi/stackpicker"
+---
+
+import StackPickerTool from "~/components/tools/StackPickerTool.astro";
+
+## Tính năng
+
+StackPicker khảo sát 5 câu hỏi về dự án của bạn — thể loại, nhu cầu xác thực (auth), cơ sở dữ liệu, cấp độ kỹ năng và hình thức triển khai — từ đó khuyên dùng một stack công nghệ cụ thể kèm theo lý do cho từng sự lựa chọn.
+
+## Sử dụng khi nào
+
+- Bạn bắt đầu một dự án mới và băn khoăn nên chọn framework hoặc cơ sở dữ liệu nào.
+- Bạn cần một ý kiến khách quan trước khi chốt stack công nghệ chính thức.
+- Bạn là lập trình viên mới bắt đầu và cần một bộ khung tối giản để tránh sa lầy vào việc chọn lựa.
+
+## Cách thức hoạt động
+
+1. Trả lời từng câu hỏi bằng cách click vào các tùy chọn.
+2. Xem lại kết quả khuyên dùng và các phân tích đánh đổi (trade-offs).
+3. Copy kết quả dưới định dạng Markdown để dán vào README hoặc tài liệu kế hoạch.
+
+Mọi dữ liệu lưu trữ cục bộ. Không gửi thông tin về máy chủ.
+
+<StackPickerTool />

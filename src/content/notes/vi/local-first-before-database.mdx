@@ -1,0 +1,37 @@
+---
+title: "Sử dụng Local Storage trước khi thêm cơ sở dữ liệu"
+contentType: "Tech Note"
+relatedProject: "vi/launchlens"
+createdAt: "2026-05-03"
+updatedAt: "2026-05-03"
+summary: "Đối với các công cụ xác thực nhỏ, Local Storage là đủ cho đến khi tài khoản người dùng hoặc tính năng đồng bộ thiết bị thực sự cần thiết."
+tags: ["local-first", "mvp", "launchlens"]
+featured: false
+lifecycle: "Published"
+---
+
+## Bối cảnh
+
+LaunchLens cần ghi nhớ điểm số nháp trong khi người dùng đang đánh giá ý tưởng. Bản năng đầu tiên của lập trình viên là thiết lập một cơ sở dữ liệu nhỏ vì dữ liệu đó *có thể* có ích sau này.
+
+## Quyết định
+
+Sử dụng bộ nhớ Local Storage của trình duyệt trước.
+
+## Lý do
+
+- Không cần đăng nhập tài khoản.
+- Điểm số vẫn rất hữu ích ngay cả khi nó không bao giờ rời khỏi trình duyệt.
+- Việc xuất Markdown là tài liệu thực sự bền vững để người dùng giữ lại.
+- Thêm database sẽ gia tăng công sức thiết kế schema, chi phí hosting và các câu hỏi về quyền riêng tư trước khi sản phẩm được kiểm chứng.
+
+## Khi nào nên nâng cấp
+
+Chỉ thêm backend khi có ít nhất một trong các điều kiện sau:
+
+- Người dùng cần lưu lịch sử đồng bộ theo tài khoản.
+- Người dùng yêu cầu đồng bộ giữa các thiết bị.
+- Tính năng chia sẻ công khai bảng điểm trở thành một phần cốt lõi của sản phẩm.
+- Dữ liệu phân tích chứng minh người dùng liên tục quay lại sử dụng công cụ.
+
+Cho đến khi đó, Local Storage giúp bản MVP gọn gàng và tinh giản nhất.

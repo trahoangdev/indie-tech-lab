@@ -1,0 +1,81 @@
+---
+title: "Tại sao PromptVault thất bại: một quy trình làm việc chưa thực sự nhức nhối"
+contentType: "Failure Analysis"
+project: "vi/promptvault"
+createdAt: "2026-05-09"
+updatedAt: "2026-05-09"
+summary: "PromptVault bàn giao trong 7 ngày và bị dừng vào ngày thứ 8. Phân tích bài học trung thực từ một giả thuyết sai."
+tags: ["failure-analysis", "ai-tools", "validation"]
+featured: false
+lifecycle: "Published"
+---
+
+## Ý tưởng ban đầu
+
+Một ứng dụng web nơi các nhà phát triển, người sáng tạo nội dung và nhà tiếp thị có thể lưu trữ, gắn thẻ, tìm kiếm và sao chép nhanh các prompt AI mà họ thường xuyên tái sử dụng.
+
+## Tại sao ý tưởng này nghe có vẻ tốt
+
+- Tần suất sử dụng AI đang bùng nổ.
+- Mọi người có các prompt nằm rải rác trong ứng dụng ghi chú, tài liệu Word, hoặc cửa sổ chat.
+- Một công cụ quản lý chuyên dụng có vẻ là một sự nâng cấp hiển nhiên.
+
+## Người dùng mục tiêu
+
+Lập trình viên, người sáng tạo nội dung, nhà tiếp thị sử dụng AI hàng ngày.
+
+## Những gì tôi đã xây dựng
+
+Một bản thử nghiệm MVP trong vòng 7 ngày xây dựng trên Next.js + Supabase + Tailwind:
+
+- Xác thực người dùng (Auth).
+- Thêm, sửa, xóa, gắn thẻ, tìm kiếm và sao chép prompt.
+- Trang đích (landing page) mô tả giá trị cốt lõi.
+
+## Quá trình kiểm nghiệm thực tế
+
+Mười hai người dùng thử nghiệm bản mẫu trong vòng một tuần. Mọi người đều sử dụng thử một lần, sau đó quên bẵng đi.
+
+## Điều gì đã xảy ra sai lầm
+
+Vấn đề khó chịu mà tôi tự hình dung ra không khớp với những khó chịu thực tế tồn tại của họ.
+
+Hầu hết những người thử nghiệm đều đưa ra câu trả lời kiểu như:
+
+> "Nó cũng hữu ích đấy, nhưng tôi không có *nhiều* prompt đến vậy. Tôi chỉ lưu khoảng 5 cái trong ứng dụng ghi chú thông thường và thế là đủ dùng rồi."
+
+Quy trình làm việc thực tế của họ đơn giản hơn mô hình tinh thần tôi tự vẽ ra. Sản phẩm giải quyết một vấn đề chưa đủ lớn để người dùng tải và sử dụng một công cụ mới.
+
+## Giả thuyết sai lầm
+
+> Người dùng có đủ số lượng prompt lớn và dùng thường xuyên đến mức việc quản lý chúng bằng ứng dụng ghi chú thông thường trở nên khó chịu.
+
+Sai đối với phân khúc tôi đã thử nghiệm. Có thể đúng với một nhóm nhỏ người dùng siêu năng lực (power users), nhưng nhóm đó không phải là đối tượng khán giả ban đầu tôi nhắm tới.
+
+## Lý do dừng dự án
+
+Nỗ lực tăng trưởng > giá trị mong đợi. Không có phương án rõ ràng để sửa lại giả thuyết mà không phải đập đi xây lại toàn bộ tệp người dùng và sản phẩm.
+
+## Bài học rút ra
+
+- Xác thực **quy trình làm việc thực tế (workflow)**, chứ không phải **tính năng (feature)**, trước khi bắt tay vào code.
+- Việc chạy thử một trang đích (landing page) đơn giản sẽ giúp kiểm chứng giả thuyết này trong vòng 1 ngày thay vì mất 7 ngày code.
+- Tính từ "hữu ích" hoàn toàn khác biệt với hành động "tôi sẽ tiếp tục mở nó sử dụng vào tuần tới."
+
+## Những điều tôi sẽ làm khác đi
+
+- Bắt đầu với một trang đích thu thập danh sách chờ (waitlist).
+- Yêu cầu người thử nghiệm mô tả quy trình làm việc hiện tại của họ trước khi cho họ xem sản phẩm.
+- Đo lường mức độ sử dụng lặp lại vào ngày 3 và ngày 7 thay vì đi hỏi ý kiến cá nhân họ.
+
+## Tài sản tái sử dụng
+
+- Các component tag + search được chuyển đổi sang thư viện component dùng chung của phòng thử nghiệm.
+- Cấu trúc Supabase auth làm starter snippet mẫu.
+- Bài học kiểm chứng thực tế này nay đã được tích hợp vào công cụ chấm điểm [LaunchLens](/vi/lab/launchlens).
+
+## Trạng thái cuối cùng
+
+```text
+Dừng dự án dựa trên dữ liệu thực tế. Đưa vào /graveyard. Bài học kinh nghiệm được tái sử dụng.
+```

@@ -1,0 +1,29 @@
+---
+/**
+ * Privacy-friendly, cookie-free analytics component.
+ * Supports:
+ * - Umami Analytics: PUBLIC_UMAMI_WEBSITE_ID & (optional) PUBLIC_UMAMI_SCRIPT_URL
+ * - Cloudflare Web Analytics: PUBLIC_CLOUDFLARE_BEACON_TOKEN
+ */
+const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const umamiUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || "https://cloud.umami.is/script.js";
+const cfToken = import.meta.env.PUBLIC_CLOUDFLARE_BEACON_TOKEN;
+---
+
+{umamiId && (
+  <script
+    async
+    defer
+    src={umamiUrl}
+    data-website-id={umamiId}
+  ></script>
+)}
+
+{cfToken && (
+  <!-- Cloudflare Web Analytics -->
+  <script
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={`{"token": "${cfToken}"}`}
+  ></script>
+)}

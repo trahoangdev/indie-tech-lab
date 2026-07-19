@@ -1,0 +1,41 @@
+---
+title: "StackPicker Ngày 1"
+contentType: "Build Log"
+project: "vi/stackpicker"
+day: 1
+date: "2026-05-04"
+summary: "Bàn giao MVP StackPicker: trình khảo sát 5 câu hỏi kèm công cụ tính điểm khuyên dùng và xuất Markdown."
+createdAt: "2026-05-04"
+updatedAt: "2026-05-04"
+lifecycle: "Published"
+tags: ["wizard", "tech-decisions"]
+---
+
+## Mục tiêu
+
+Bàn giao MVP StackPicker: bộ khảo sát 5 câu hỏi khuyên dùng stack công nghệ phù hợp dựa trên nhu cầu thực tế của dự án.
+
+## Những gì tôi đã thực hiện
+
+- **Component StackPickerTool**: Giao diện quy trình khảo sát hoàn chỉnh gồm 5 bước (loại hình dự án, nhu cầu xác thực, lưu trữ dữ liệu, cấp độ kinh nghiệm, cấu hình triển khai).
+- **Bộ máy tính toán khuyên dùng**: Gợi ý các stack công nghệ thông minh đi kèm ghi chú phân tích đánh đổi (trade-offs).
+- **Trang hiển thị kết quả**: Hiển thị stack công nghệ gợi ý kèm dòng giải thích lý do ngắn gọn và tinh chỉnh theo cấp độ kinh nghiệm lập trình.
+- **Xuất Markdown**: Sao chép nhanh kết quả dưới dạng Markdown hoàn chỉnh dùng cho tài liệu README hoặc kế hoạch xây dựng.
+- **Local Storage**: Lưu giữ kết quả gần nhất sau khi người dùng tải lại trang.
+- **Giao diện phong cách Titan**: Các bước chuyển cảnh mượt mà, thanh hiển thị phần trăm tiến độ, ngôn ngữ thiết kế đồng bộ.
+
+## Những gì đã xảy ra lỗi
+
+Không có lỗi lớn nào xảy ra. Logic khảo sát tuyến tính thẳng hàng khá đơn giản nên không phát sinh các rẽ nhánh phức tạp.
+
+## Bài học rút ra
+
+- Thứ tự câu hỏi rất quan trọng: Bắt đầu từ loại hình dự án là hợp lý nhất, vì nó định hướng cho toàn bộ các gợi ý công nghệ phía sau.
+- Cấp độ kinh nghiệm là một bộ lọc bổ trợ hữu ích — lập trình viên mới bắt đầu sẽ nhận được các mặc định đơn giản hơn (ví dụ: Astro tốt hơn Next.js đối với các trang thông tin/nội dung).
+- Các ghi chú phân tích đánh đổi (trade-offs) mang lại nhiều giá trị thực tế hơn là chỉ liệt kê danh sách các công nghệ — chúng giải thích *tại sao*.
+
+## Bước tiếp theo
+
+- Bổ sung liên kết tới các Quyết định kỹ thuật có liên quan trong trang kết quả.
+- Xem xét thêm điều kiện ràng buộc "Tôi đã quen dùng X" để gợi ý stack một phần.
+- Thu thập phản hồi từ người dùng thực tế để cải tiến logic gợi ý.

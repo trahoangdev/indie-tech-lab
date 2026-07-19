@@ -9,27 +9,84 @@ interface Item {
 interface Props {
   items: Item[];
   empty?: string;
+  searchable?: boolean;
 }
-const { items, empty = "No entries yet." } = Astro.props;
+const { items, empty = "No entries yet.", searchable = false } = Astro.props;
+
+// Generate a unique ID for search mapping to prevent conflicts if multiple lists exist on a page
+const searchId = "content-list-" + Math.floor(Math.random() * 100000);
 ---
 
-{items.length === 0 ? (
-  <p class="terminal text-sm">{empty}</p>
-) : (
-  <ul class="flex flex-col divide-y divide-[color:var(--color-border)]" role="list">
-    {items.map((it) => (
-      <li class="py-4">
-        <a href={it.href} class="group flex flex-col gap-1">
-          <div class="flex items-baseline justify-between gap-3">
-            <h3 class="text-base font-medium text-[color:var(--color-text)] group-hover:text-[color:var(--color-primary)] transition-colors">
-              {it.title}
-            </h3>
-            {it.date && <time class="text-xs font-mono text-[color:var(--color-muted)] shrink-0">{it.date}</time>}
-          </div>
-          {it.summary && <p class="text-sm text-[color:var(--color-muted)] leading-relaxed">{it.summary}</p>}
-          {it.meta && <p class="text-xs font-mono text-[color:var(--color-muted)]/80">{it.meta}</p>}
-        </a>
-      </li>
-    ))}
-  </ul>
+<div data-content-list-wrapper id={searchId}>
+  {searchable && items.length > 0 && (
+    <div class="mb-6">
+      <input
+        type="text"
+        placeholder="Filter list..."
+        class="lab-search-input"
+        data-list-search-input
+        autocomplete="off"
+      />
+    </div>
+  )}
+
+  {items.length === 0 ? (
+    <p class="terminal rounded-[var(--radius-2xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-5 text-sm">{empty}</p>
+  ) : (
+    <ul class="flex flex-col divide-y divide-[color:var(--color-soft-concrete)] rounded-[var(--radius-3xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] px-6" role="list" data-list-items>
+      {items.map((it) => {
+        const indexText = `${it.title} ${it.summary || ""} ${it.meta || ""}`.toLowerCase();
+        return (
+          <li class="py-5 transition-all duration-150" data-list-item data-search-index={indexText}>
+            <a href={it.href} class="group flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="text-lg font-medium tracking-[-0.03em] text-[color:var(--color-text)] transition-colors group-hover:text-[color:var(--color-highlight-orange)]">
+                  {it.title}
+                </h3>
+                {it.date && <time class="text-xs font-mono text-[color:var(--color-muted)] shrink-0">{it.date}</time>}
+              </div>
+              {it.summary && <p class="text-sm text-[color:var(--color-muted)] leading-relaxed">{it.summary}</p>}
+              {it.meta && <p class="text-xs font-mono text-[color:var(--color-muted)]/80">{it.meta}</p>}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="hidden rounded-[var(--radius-3xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-5 text-sm text-[color:var(--color-muted)]" data-list-empty-fallback>
+      No matching entries found.
+    </p>
+  )}
+</div>
+
+{searchable && items.length > 0 && (
+  <script is:inline define:vars={{ searchId }}>
+    const container = document.getElementById(searchId);
+    if (container) {
+      const searchInput = container.querySelector("[data-list-search-input]");
+      const itemsList = container.querySelector("[data-list-items]");
+      const items = container.querySelectorAll("[data-list-item]");
+      const fallback = container.querySelector("[data-list-empty-fallback]");
+
+      searchInput.addEventListener("input", (event) => {
+        const query = event.target.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const index = item.getAttribute("data-search-index") || "";
+          const isMatch = !query || index.includes(query);
+          item.hidden = !isMatch;
+          if (isMatch) {
+            visibleCount++;
+          }
+        });
+
+        if (itemsList) {
+          itemsList.classList.toggle("hidden", visibleCount === 0);
+        }
+        if (fallback) {
+          fallback.classList.toggle("hidden", visibleCount > 0);
+        }
+      });
+    }
+  </script>
 )}
