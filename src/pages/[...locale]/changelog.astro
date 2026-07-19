@@ -1,0 +1,108 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import ContentList from "~/components/ContentList.astro";
+import { getCollection } from "astro:content";
+import { isPublicEntry } from "~/lib/content";
+import { getLangFromUrl, localizePath, useTranslations } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const allBuildLogs = (await getCollection("build-logs")).filter(isPublicEntry);
+const buildLogs = allBuildLogs
+  .filter((l) => (lang === "vi" ? l.slug.startsWith("vi/") : !l.slug.startsWith("vi/")))
+  .sort((a, b) => (b.data.date ?? "").localeCompare(a.data.date ?? ""));
+
+const cleanSlug = (slug: string) => slug.startsWith("vi/") ? slug.replace("vi/", "") : slug;
+---
+
+<Layout
+  title={lang === "vi" ? "Lịch sử Thay đổi" : "Changelog"}
+  description={lang === "vi" ? "Các bản cập nhật gần đây cho Indie Tech Lab — công cụ, tính năng, và thử nghiệm mới." : "Recent updates to Indie Tech Lab — new tools, features, and experiments."}
+>
+  <article class="prose-lab">
+    <p class="terminal text-sm mb-4">cat ./changelog.mdx</p>
+    <h1 class="!mt-0 text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl">
+      {lang === "vi" ? "Lịch sử Thay đổi" : "Changelog"}
+    </h1>
+
+    {lang === "vi" ? (
+      <>
+        <p>
+          Trang này ghi lại các bản cập nhật cấp độ toàn trang: công cụ mới, tính năng mới, và thay đổi cấu trúc trang web.
+          Để xem tiến trình phát triển của từng dự án cụ thể, vui lòng xem <a href={localizePath("/build-logs", lang)}>nhật ký xây dựng</a>.
+        </p>
+
+        <h2>Ngày 4 tháng 5 năm 2026</h2>
+        <ul>
+          <li><strong>Ra mắt công cụ StackPicker</strong> — Trình hướng dẫn khảo sát 5 câu hỏi để khuyên dùng stack công nghệ tương ứng cùng tính năng xuất Markdown.</li>
+          <li><strong>Cải tiến trang Thử nghiệm (Lab)</strong> — Hỗ trợ lọc tìm kiếm động client-side theo tiêu đề/tóm tắt/thể loại/stack.</li>
+          <li><strong>Mở rộng trang chủ</strong> — Bổ sung phần giới thiệu Công cụ nhỏ và Ghi chú kỹ thuật.</li>
+          <li><strong>Cập nhật chính sách Bảo mật</strong> — Bổ sung ghi chú lưu trữ Local Storage của LaunchLens.</li>
+          <li><strong>Tinh chỉnh giao diện</strong> — Bổ sung bộ lọc dropdown tùy chỉnh đi kèm thanh cuộn Titan scrollbar.</li>
+        </ul>
+
+        <h2>Ngày 3 tháng 5 năm 2026</h2>
+        <ul>
+          <li><strong>Ra mắt công cụ LaunchLens</strong> — Công cụ chấm điểm ý tưởng sản phẩm hỗ trợ lưu trữ cục bộ và xuất Markdown.</li>
+          <li><strong>Cung cấp RSS feed</strong> — Tổng hợp tự động tất cả nội dung công khai (dự án, nhật ký, ghi chú, quyết định, quy trình AI, case studies).</li>
+        </ul>
+
+        <h2>Trước đó</h2>
+        <p>
+          Khởi chạy dự án ban đầu với các trang chính: <a href={localizePath("/", lang)}>Trang chủ</a>, <a href={localizePath("/lab", lang)}>Thử nghiệm</a>, <a href={localizePath("/graveyard", lang)}>Nghĩa địa</a>, <a href={localizePath("/about", lang)}>Giới thiệu</a>, <a href={localizePath("/privacy", lang)}>Bảo mật</a>.
+          Các dự án hạt giống đầu tiên: PromptVault, LaunchLens, StackPicker.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          This page tracks site-level updates: new tools, features, and structural changes.
+          For project-specific progress, see the <a href={localizePath("/build-logs", lang)}>build logs</a>.
+        </p>
+
+        <h2>May 4, 2026</h2>
+        <ul>
+          <li><strong>StackPicker tool launched</strong> — 5-question wizard for tech stack recommendations with Markdown export.</li>
+          <li><strong>Lab page enhanced</strong> — Added client-side search by title/summary/type/stack.</li>
+          <li><strong>Homepage expanded</strong> — Added Tiny tools and Tech notes sections.</li>
+          <li><strong>Privacy updated</strong> — Documented LaunchLens Local Storage usage.</li>
+          <li><strong>UI polish</strong> — Custom dropdown filters with Titan-style scrollbar.</li>
+        </ul>
+
+        <h2>May 3, 2026</h2>
+        <ul>
+          <li><strong>LaunchLens tool launched</strong> — Idea scoring tool with local-first persistence and Markdown export.</li>
+          <li><strong>RSS feed added</strong> — Aggregates all public content (projects, build logs, tools, notes, decisions, workflows, case studies).</li>
+        </ul>
+
+        <h2>Earlier</h2>
+        <p>
+          Initial launch with core pages: <a href={localizePath("/", lang)}>Home</a>, <a href={localizePath("/lab", lang)}>Lab</a>, <a href={localizePath("/graveyard", lang)}>Graveyard</a>, <a href={localizePath("/about", lang)}>About</a>, <a href={localizePath("/privacy", lang)}>Privacy</a>.
+          Seed projects: PromptVault, LaunchLens, StackPicker.
+        </p>
+      </>
+    )}
+
+    <div class="mt-12">
+      <h2>{lang === "vi" ? "Nhật ký xây dựng gần đây" : "Recent build logs"}</h2>
+      <ContentList
+        items={buildLogs.map((l) => ({
+          title: l.data.title,
+          href: localizePath(`/build-logs/${cleanSlug(l.slug)}`, lang),
+          summary: l.data.summary,
+          date: l.data.date,
+          meta: `→ ${l.data.project}${l.data.day != null ? ` · ${t("meta.day")} ${l.data.day}` : ""}`,
+        }))}
+        empty={t("list.empty.logs")}
+      />
+    </div>
+  </article>
+</Layout>

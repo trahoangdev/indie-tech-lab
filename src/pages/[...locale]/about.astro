@@ -1,0 +1,108 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+---
+
+<Layout
+  title={lang === "vi" ? "Giới thiệu" : "About"}
+  description={lang === "vi" ? "Indie Tech Lab là gì, tại sao nó tồn tại, và phương thức hoạt động." : "What Indie Tech Lab is, why it exists, and how it operates."}
+>
+  <article class="prose-lab">
+    <p class="terminal text-sm mb-4">cat ./about.mdx</p>
+    <h1 class="!mt-0 text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl">
+      {lang === "vi" ? "Giới thiệu" : "About"}
+    </h1>
+
+    {lang === "vi" ? (
+      <>
+        <h2>Đây là gì</h2>
+        <p>
+          <strong>Indie Tech Lab</strong> là một phòng thí nghiệm công nghệ cá nhân. Tôi sử dụng nó để xây dựng các sản phẩm nhỏ,
+          thử nghiệm quy trình làm việc với AI, tài liệu hóa các quyết định kỹ thuật và biến cả những thử nghiệm thành công lẫn thất bại
+          thành các case study thực tế công khai.
+        </p>
+        <blockquote>
+          Indie Tech Lab = Phòng thí nghiệm công nghệ cá nhân + Công cụ nhỏ + Quy trình AI + Quyết định kỹ thuật + Nghĩa địa sản phẩm.
+        </blockquote>
+
+        <h2>Tại sao là một phòng thí nghiệm, không phải hồ sơ năng lực (portfolio)</h2>
+        <p>
+          Một hồ sơ năng lực chỉ hiển thị kết quả bóng bẩy. Một phòng thí nghiệm hiển thị toàn bộ quá trình: những gì đã thử, những gì đã hỏng,
+          những gì đã dừng lại, và những bài học được tái sử dụng. Đó là phiên bản thực sự mang lại giá trị tích lũy theo thời gian.
+        </p>
+
+        <h2>Nguyên tắc hoạt động</h2>
+        <ul>
+          <li><strong>Xây dựng nhỏ.</strong> Ưu tiên các dự án có thể hoàn thành trong 3–14 ngày.</li>
+          <li><strong>Bàn giao nhanh.</strong> Công khai luôn tốt hơn giữ kín.</li>
+          <li><strong>Tài liệu trung thực.</strong> Chỉ ra rõ các đánh đổi và các ngõ cụt.</li>
+          <li><strong>Dừng các ý tưởng yếu.</strong> Nghĩa địa sản phẩm là một tính năng thúc đẩy sáng tạo, không phải thất bại.</li>
+          <li><strong>Tái sử dụng những gì hiệu quả.</strong> Thành phần giao diện, bài học, bài viết, mã nguồn.</li>
+          <li><strong>Biến thất bại thành tài sản.</strong> Mọi dự án bị dừng lại đều có một bài phân tích thất bại (post-mortem).</li>
+        </ul>
+
+        <h2>Cách thức tổ chức nội dung</h2>
+        <ul>
+          <li><a href={localizePath("/lab", lang)}>/lab</a> — mọi cuộc thử nghiệm và trạng thái dự án.</li>
+          <li><a href={localizePath("/graveyard", lang)}>/graveyard</a> — góc nhìn tổng quan về các dự án dừng lại (<code>Failed</code> và <code>Killed</code>).</li>
+          <li><a href={localizePath("/build-logs", lang)}>/build-logs</a> — ghi chú tiến độ ngắn gọn.</li>
+          <li><a href={localizePath("/notes", lang)}>/notes</a> — bài học kỹ thuật thực tế.</li>
+          <li><a href={localizePath("/tools", lang)}>/tools</a> — công cụ web nhỏ gọn ích lợi.</li>
+          <li><a href={localizePath("/workflows", lang)}>/workflows</a> — quy trình AI đã kiểm chứng.</li>
+          <li><a href={localizePath("/decisions", lang)}>/decisions</a> — hồ sơ quyết định kỹ thuật.</li>
+          <li><a href={localizePath("/case-studies", lang)}>/case-studies</a> — các phân tích sâu hơn, bao gồm phân tích thất bại.</li>
+        </ul>
+      </>
+    ) : (
+      <>
+        <h2>What this is</h2>
+        <p>
+          <strong>Indie Tech Lab</strong> is a personal technology lab. I use it to build tiny products,
+          test AI workflows, document technical decisions, and turn both shipped and failed experiments
+          into public case studies.
+        </p>
+        <blockquote>
+          Indie Tech Lab = Personal Tech Lab + Tiny Tools + AI Workflows + Tech Decisions + Micro SaaS Graveyard.
+        </blockquote>
+
+        <h2>Why a lab, not a portfolio</h2>
+        <p>
+          A portfolio shows polished outcomes. A lab shows the process: what was tried, what broke,
+          what was killed, and what got reused. That is the version that actually compounds over time.
+        </p>
+
+        <h2>Operating principles</h2>
+        <ul>
+          <li><strong>Build small.</strong> Prefer projects that can ship in 3–14 days.</li>
+          <li><strong>Ship fast.</strong> Public &gt; private.</li>
+          <li><strong>Document honestly.</strong> Show trade-offs and dead ends.</li>
+          <li><strong>Kill weak ideas.</strong> The Graveyard is a feature, not a failure.</li>
+          <li><strong>Reuse what works.</strong> Components, lessons, copy, code.</li>
+          <li><strong>Turn failures into assets.</strong> Every dead project gets a post-mortem.</li>
+        </ul>
+
+        <h2>How content is organized</h2>
+        <ul>
+          <li><a href={localizePath("/lab", lang)}>/lab</a> — every experiment, every status.</li>
+          <li><a href={localizePath("/graveyard", lang)}>/graveyard</a> — derived view of <code>Failed</code> and <code>Killed</code>.</li>
+          <li><a href={localizePath("/build-logs", lang)}>/build-logs</a> — short progress notes.</li>
+          <li><a href={localizePath("/notes", lang)}>/notes</a> — practical technical lessons.</li>
+          <li><a href={localizePath("/tools", lang)}>/tools</a> — tiny web utilities.</li>
+          <li><a href={localizePath("/workflows", lang)}>/workflows</a> — tested AI workflows.</li>
+          <li><a href={localizePath("/decisions", lang)}>/decisions</a> — technical decision records.</li>
+          <li><a href={localizePath("/case-studies", lang)}>/case-studies</a> — deeper analyses, including failure analyses.</li>
+        </ul>
+      </>
+    )}
+  </article>
+</Layout>

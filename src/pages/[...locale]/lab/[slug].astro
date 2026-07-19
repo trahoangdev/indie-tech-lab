@@ -1,0 +1,125 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import StatusBadge from "~/components/StatusBadge.astro";
+import TagList from "~/components/TagList.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).filter(isPublicEntry);
+  
+  return projects.map((p) => {
+    const isVi = p.slug.startsWith("vi/");
+    const locale = isVi ? "vi" : undefined;
+    const slug = isVi ? p.slug.replace("vi/", "") : p.slug;
+    
+    return {
+      params: { locale, slug },
+      props: { entry: p },
+    };
+  });
+}
+
+const { entry } = Astro.props as { entry: any };
+const { Content } = await entry.render();
+const d = entry.data;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+// To match related collections (build-logs, case-studies, notes):
+// If lang is 'vi', match related documents starting with 'vi/<slug>'
+// If lang is 'en', match related documents exactly matching '<slug>'
+const projectRelationKey = lang === "vi" ? `vi/${Astro.params.slug}` : Astro.params.slug;
+
+const allLogs = await getCollection("build-logs");
+const logs = allLogs
+  .filter((l) => isPublicEntry(l) && l.data.project === projectRelationKey)
+  .sort((a, b) => (b.data.date ?? "").localeCompare(a.data.date ?? ""));
+
+const allCases = await getCollection("case-studies");
+const cases = allCases.filter((c) => isPublicEntry(c) && c.data.project === projectRelationKey);
+
+const allNotes = await getCollection("notes");
+const notes = allNotes.filter((n) => isPublicEntry(n) && n.data.relatedProject === projectRelationKey);
+
+const cleanSlug = (slug: string) => slug.startsWith("vi/") ? slug.replace("vi/", "") : slug;
+---
+
+<Layout title={d.title} description={d.summary}>
+  <article>
+    <header class="mb-10 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
+      <p class="terminal text-sm mb-3">cat ./lab/{cleanSlug(entry.slug)}.mdx</p>
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <StatusBadge status={d.status} size="md" />
+        <span class="chip">{d.type}</span>
+        {d.buildTime && <span class="chip">⏱ {d.buildTime}</span>}
+      </div>
+      <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl text-[color:var(--color-text)]">{d.title}</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">{d.summary}</p>
+      {d.stack.length > 0 && <div class="mt-4"><TagList items={d.stack} /></div>}
+      <dl class="mt-7 grid grid-cols-2 gap-3 text-sm font-mono md:grid-cols-4">
+        {[
+          { k: t("meta.started"), v: d.startedAt ?? "—" },
+          { k: t("meta.updated"), v: d.updatedAt ?? "—" },
+          { k: t("meta.type"), v: d.type },
+          { k: t("meta.users"), v: d.targetUsers.join(", ") || "—" },
+        ].map((m) => (
+          <div class="card bg-[color:var(--color-canvas-white)] p-5">
+            <dt class="text-[10px] uppercase tracking-wider text-[color:var(--color-muted)]">{m.k}</dt>
+            <dd class="text-[color:var(--color-text)] mt-0.5 truncate">{m.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="mt-5 flex flex-wrap gap-3 text-sm">
+        {d.demoUrl && <a class="text-[color:var(--color-primary)] hover:underline" href={d.demoUrl}>{t("meta.demo")}</a>}
+        {d.sourceUrl && <a class="text-[color:var(--color-primary)] hover:underline" href={d.sourceUrl}>{t("meta.source")}</a>}
+      </div>
+    </header>
+
+    <div class="prose-lab">
+      <Content />
+    </div>
+
+    {(logs.length + cases.length + notes.length) > 0 && (
+      <aside class="mt-14 grid gap-6 border-t border-[color:var(--color-soft-concrete)] pt-8 md:grid-cols-3">
+        {cases.length > 0 && (
+          <section>
+            <h2 class="text-sm font-mono uppercase tracking-wider text-[color:var(--color-muted)] mb-3">{t("meta.case-studies")}</h2>
+            <ul class="space-y-2 text-sm">
+              {cases.map((c) => (
+                <li><a class="hover:text-[color:var(--color-primary)] text-[color:var(--color-text)]" href={localizePath(`/case-studies/${cleanSlug(c.slug)}`, lang)}>{c.data.title}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {logs.length > 0 && (
+          <section>
+            <h2 class="text-sm font-mono uppercase tracking-wider text-[color:var(--color-muted)] mb-3">{t("meta.build-logs")}</h2>
+            <ul class="space-y-2 text-sm">
+              {logs.map((l) => (
+                <li>
+                  <a class="hover:text-[color:var(--color-primary)] text-[color:var(--color-text)]" href={localizePath(`/build-logs/${cleanSlug(l.slug)}`, lang)}>
+                    <span class="font-mono text-xs text-[color:var(--color-muted)] mr-2">{l.data.date}</span>
+                    {l.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {notes.length > 0 && (
+          <section>
+            <h2 class="text-sm font-mono uppercase tracking-wider text-[color:var(--color-muted)] mb-3">{t("meta.notes")}</h2>
+            <ul class="space-y-2 text-sm">
+              {notes.map((n) => (
+                <li><a class="hover:text-[color:var(--color-primary)] text-[color:var(--color-text)]" href={localizePath(`/notes/${cleanSlug(n.slug)}`, lang)}>{n.data.title}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </aside>
+    )}
+  </article>
+</Layout>

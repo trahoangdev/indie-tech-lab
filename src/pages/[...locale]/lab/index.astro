@@ -1,0 +1,191 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import ProjectCard from "~/components/ProjectCard.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslations } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const order = ["Building", "Live", "Idea", "Paused", "Failed", "Killed", "Archived"];
+
+const allProjects = (await getCollection("projects")).filter(isPublicEntry);
+const projects = allProjects
+  .filter((p) => (lang === "vi" ? p.slug.startsWith("vi/") : !p.slug.startsWith("vi/")))
+  .sort((a, b) => {
+    const ord = order.indexOf(a.data.status) - order.indexOf(b.data.status);
+    if (ord !== 0) return ord;
+    return (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? "");
+  });
+
+const statuses = [...new Set(projects.map((p) => p.data.status))];
+const types = [...new Set(projects.map((p) => p.data.type))];
+const stacks = [...new Set(projects.flatMap((p) => p.data.stack))].sort();
+---
+
+<Layout
+  title={lang === "vi" ? "Thử nghiệm" : "Lab"}
+  description={lang === "vi" ? "Tất cả các thử nghiệm và dự án trong Indie Tech Lab — mọi trạng thái, mọi kết quả." : "All experiments and projects in the Indie Tech Lab — every status, every outcome."}
+>
+  <header class="mb-12 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
+    <p class="terminal text-sm mb-3">ls ./lab</p>
+    <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl text-[color:var(--color-text)]">
+      {lang === "vi" ? "Phòng thử nghiệm" : "The Lab"}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">
+      {lang === "vi"
+        ? "Kho lưu trữ đầy đủ các cuộc thử nghiệm. Lên ý tưởng (Idea), Đang xây (Building), Hoạt động (Live), Tạm dừng (Paused), Thất bại (Failed), Bị đóng (Killed), Lưu trữ (Archived) — không che giấu bất cứ điều gì."
+        : "The full archive of experiments. Idea, Building, Live, Paused, Failed, Killed, Archived — nothing hidden."}
+    </p>
+  </header>
+
+  <section class="mb-6 rounded-[var(--radius-3xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-canvas-white)] p-4 md:p-5" data-lab-filters>
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="terminal mb-2 text-xs">{t("list.filter.prefix")}</p>
+        <p class="text-sm text-[color:var(--color-muted)]">
+          {t("list.filter.showing")} <span class="font-mono text-[color:var(--color-text)]" data-lab-count>{projects.length}</span> {t("list.filter.of")} <span class="font-mono text-[color:var(--color-text)]">{projects.length}</span> {t("list.filter.projects")}.
+        </p>
+      </div>
+      <div class="grid gap-3 lg:min-w-[42rem]">
+        <div>
+          <span class="lab-select__label">{t("list.filter.search")}</span>
+          <input
+            type="text"
+            placeholder={t("list.search.placeholder")}
+            class="lab-search-input"
+            data-lab-search
+            autocomplete="off"
+          />
+        </div>
+        <div class="grid gap-3 md:grid-cols-3">
+          <div class="lab-select" data-filter="status" data-value="all">
+            <span class="lab-select__label">{t("list.filter.status")}</span>
+            <button class="lab-select__button" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span data-filter-label>{t("list.filter.status.all")}</span>
+              <span aria-hidden="true">⌄</span>
+            </button>
+            <div class="lab-select__menu" role="listbox">
+              <button type="button" role="option" aria-selected="true" data-option-value="all">{t("list.filter.status.all")}</button>
+              {statuses.map((status) => <button type="button" role="option" aria-selected="false" data-option-value={status}>{status}</button>)}
+            </div>
+          </div>
+          <div class="lab-select" data-filter="type" data-value="all">
+            <span class="lab-select__label">{t("list.filter.type")}</span>
+            <button class="lab-select__button" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span data-filter-label>{t("list.filter.type.all")}</span>
+              <span aria-hidden="true">⌄</span>
+            </button>
+            <div class="lab-select__menu" role="listbox">
+              <button type="button" role="option" aria-selected="true" data-option-value="all">{t("list.filter.type.all")}</button>
+              {types.map((type) => <button type="button" role="option" aria-selected="false" data-option-value={type}>{type}</button>)}
+            </div>
+          </div>
+          <div class="lab-select" data-filter="stack" data-value="all">
+            <span class="lab-select__label">{t("list.filter.stack")}</span>
+            <button class="lab-select__button" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span data-filter-label>{t("list.filter.stack.all")}</span>
+              <span aria-hidden="true">⌄</span>
+            </button>
+            <div class="lab-select__menu" role="listbox">
+              <button type="button" role="option" aria-selected="true" data-option-value="all">{t("list.filter.stack.all")}</button>
+              {stacks.map((stack) => <button type="button" role="option" aria-selected="false" data-option-value={stack}>{stack}</button>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-lab-grid>
+    {projects.map((p) => <ProjectCard project={p} />)}
+  </div>
+  <p class="mt-8 hidden rounded-[var(--radius-3xl)] border border-[color:var(--color-soft-concrete)] bg-[color:var(--color-off-white-sage)] p-7 text-sm text-[color:var(--color-muted)]" data-lab-empty>
+    {t("list.filter.empty")}
+  </p>
+</Layout>
+
+<script>
+  const labFilters = document.querySelector("[data-lab-filters]");
+
+  if (labFilters) {
+    const cards = [...document.querySelectorAll("[data-project-card]")] as HTMLElement[];
+    const count = document.querySelector("[data-lab-count]");
+    const empty = document.querySelector("[data-lab-empty]");
+    const controls = [...labFilters.querySelectorAll("[data-filter]")] as HTMLElement[];
+    const searchInput = labFilters.querySelector("[data-lab-search]") as HTMLInputElement;
+
+    function applyFilters() {
+      const selected = Object.fromEntries(controls.map((control) => [control.dataset.filter, control.dataset.value]));
+      const query = (searchInput?.value ?? "").toLowerCase().trim();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const stack = card.dataset.stack?.split("|") ?? [];
+        const matchesStatus = selected.status === "all" || card.dataset.status === selected.status;
+        const matchesType = selected.type === "all" || card.dataset.type === selected.type;
+        const matchesStack = selected.stack === "all" || stack.includes(selected.stack);
+        const matchesSearch = !query || (card.dataset.search ?? "").includes(query);
+        const matches = matchesStatus && matchesType && matchesStack && matchesSearch;
+
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+
+      if (count) count.textContent = String(visible);
+      if (empty) empty.classList.toggle("hidden", visible !== 0);
+    }
+
+    controls.forEach((control) => {
+      const button = control.querySelector(".lab-select__button");
+      const label = control.querySelector("[data-filter-label]");
+      const options = [...control.querySelectorAll("[data-option-value]")] as HTMLElement[];
+
+      button?.addEventListener("click", () => {
+        const isOpen = control.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      options.forEach((option) => {
+        option.addEventListener("click", () => {
+          control.dataset.value = option.dataset.optionValue;
+          if (label) label.textContent = option.textContent;
+          options.forEach((item) => item.setAttribute("aria-selected", String(item === option)));
+          control.classList.remove("is-open");
+          button?.setAttribute("aria-expanded", "false");
+          applyFilters();
+        });
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      controls.forEach((control) => {
+        if (!control.contains(event.target as Node)) {
+          control.classList.remove("is-open");
+          control.querySelector(".lab-select__button")?.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        controls.forEach((control) => {
+          control.classList.remove("is-open");
+          control.querySelector(".lab-select__button")?.setAttribute("aria-expanded", "false");
+        });
+      }
+    });
+
+    searchInput?.addEventListener("input", applyFilters);
+
+    applyFilters();
+  }
+</script>

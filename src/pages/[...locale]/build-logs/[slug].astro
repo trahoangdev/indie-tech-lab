@@ -1,0 +1,41 @@
+---
+import ContentDetail from "~/layouts/ContentDetail.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl } from "~/lib/i18n";
+
+export async function getStaticPaths() {
+  const logs = (await getCollection("build-logs")).filter(isPublicEntry);
+  
+  return logs.map((l) => {
+    const isVi = l.slug.startsWith("vi/");
+    const locale = isVi ? "vi" : undefined;
+    const slug = isVi ? l.slug.replace("vi/", "") : l.slug;
+    
+    return {
+      params: { locale, slug },
+      props: { entry: l },
+    };
+  });
+}
+
+const { entry } = Astro.props as { entry: any };
+const { Content } = await entry.render();
+const d = entry.data;
+
+const lang = getLangFromUrl(Astro.url);
+const cleanProjectSlug = d.project.startsWith("vi/") ? d.project.replace("vi/", "") : d.project;
+---
+
+<ContentDetail
+  title={d.title}
+  summary={d.summary}
+  contentType={lang === "vi" ? "Nhật ký Xây dựng" : "Build Log"}
+  date={d.date}
+  meta={[
+    { label: "project", value: cleanProjectSlug, href: `/lab/${cleanProjectSlug}` },
+    ...(d.day != null ? [{ label: "day", value: String(d.day) }] : []),
+  ]}
+>
+  <Content />
+</ContentDetail>

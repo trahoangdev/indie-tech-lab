@@ -1,0 +1,53 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import ContentList from "~/components/ContentList.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const allItems = (await getCollection("case-studies")).filter(isPublicEntry);
+const items = allItems
+  .filter((c) => (lang === "vi" ? c.slug.startsWith("vi/") : !c.slug.startsWith("vi/")))
+  .sort((a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? ""));
+
+const cleanSlug = (slug: string) => slug.startsWith("vi/") ? slug.replace("vi/", "") : slug;
+const cleanProjectSlug = (project: string) => project.startsWith("vi/") ? project.replace("vi/", "") : project;
+---
+
+<Layout
+  title={lang === "vi" ? "Phân tích Thất bại & Thành công" : "Case Studies"}
+  description={lang === "vi" ? "Các phân tích chi tiết sâu hơn về các dự án chọn lọc, bao gồm phân tích nguyên nhân thất bại." : "Deeper analyses of selected projects, including failure analyses."}
+>
+  <header class="mb-12 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
+    <p class="terminal text-sm mb-3">cat ./case-studies/*.mdx</p>
+    <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl text-[color:var(--color-text)]">
+      {lang === "vi" ? "Phân tích Thất bại" : "Case Studies"}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">
+      {lang === "vi"
+        ? "Phân tích dạng bài viết dài. Bối cảnh, vấn đề, giả thuyết, triển khai thực tế, kết quả đạt được, bài học và quyết định."
+        : "Long-form analyses. Context, problem, assumptions, implementation, result, lesson, decision."}
+    </p>
+  </header>
+  <ContentList
+    searchable={true}
+    items={items.map((c) => ({
+      title: c.data.title,
+      href: localizePath(`/case-studies/${cleanSlug(c.slug)}`, lang),
+      summary: c.data.summary,
+      date: c.data.updatedAt,
+      meta: `${c.data.contentType} · → ${cleanProjectSlug(c.data.project)}`,
+    }))}
+    empty={t("list.empty.studies")}
+  />
+</Layout>

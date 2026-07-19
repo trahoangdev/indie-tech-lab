@@ -1,0 +1,26 @@
+---
+import Layout from "~/layouts/Layout.astro";
+---
+
+<Layout title="404: Page Not Found">
+  <script is:inline>
+    // Immediate client-side redirect for Vietnamese paths to the localized 404 page
+    // This runs before body rendering to avoid layout flashing
+    if (window.location.pathname.startsWith('/vi/') || window.location.pathname === '/vi') {
+      window.location.replace('/vi/404');
+    }
+  </script>
+
+  <div class="flex min-h-[55dvh] flex-col items-center justify-center text-center">
+    <p class="terminal mb-4 text-sm text-[color:var(--color-danger)]">err 404 // page not found</p>
+    <h1 class="text-5xl font-bold tracking-[-0.03em] md:text-7xl text-[color:var(--color-text)]">Lost in the Lab</h1>
+    <p class="mt-6 max-w-md text-base leading-relaxed text-[color:var(--color-muted)] mx-auto">
+      The page or experiment you are looking for does not exist, has been deleted, or was never logged in this ledger.
+    </p>
+    <div class="mt-10">
+      <a href="/" class="button-primary">
+        Return to homepage
+      </a>
+    </div>
+  </div>
+</Layout>

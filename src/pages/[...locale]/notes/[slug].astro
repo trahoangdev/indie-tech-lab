@@ -1,0 +1,38 @@
+---
+import ContentDetail from "~/layouts/ContentDetail.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl } from "~/lib/i18n";
+
+export async function getStaticPaths() {
+  const notes = (await getCollection("notes")).filter(isPublicEntry);
+  
+  return notes.map((n) => {
+    const isVi = n.slug.startsWith("vi/");
+    const locale = isVi ? "vi" : undefined;
+    const slug = isVi ? n.slug.replace("vi/", "") : n.slug;
+    
+    return {
+      params: { locale, slug },
+      props: { entry: n },
+    };
+  });
+}
+
+const { entry } = Astro.props as { entry: any };
+const { Content } = await entry.render();
+const d = entry.data;
+
+const lang = getLangFromUrl(Astro.url);
+const cleanProjectSlug = d.relatedProject && (d.relatedProject.startsWith("vi/") ? d.relatedProject.replace("vi/", "") : d.relatedProject);
+---
+
+<ContentDetail
+  title={d.title}
+  summary={d.summary}
+  contentType={lang === "vi" ? "Ghi chú Kỹ thuật" : "Tech Note"}
+  date={d.updatedAt}
+  meta={d.relatedProject ? [{ label: "project", value: cleanProjectSlug, href: `/lab/${cleanProjectSlug}` }] : []}
+>
+  <Content />
+</ContentDetail>

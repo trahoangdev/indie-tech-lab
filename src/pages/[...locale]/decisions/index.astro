@@ -1,0 +1,52 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import ContentList from "~/components/ContentList.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const allDecisions = (await getCollection("decisions")).filter(isPublicEntry);
+const decisions = allDecisions
+  .filter((d) => (lang === "vi" ? d.slug.startsWith("vi/") : !d.slug.startsWith("vi/")))
+  .sort((a, b) => (b.data.updatedAt ?? "").localeCompare(a.data.updatedAt ?? ""));
+
+const cleanSlug = (slug: string) => slug.startsWith("vi/") ? slug.replace("vi/", "") : slug;
+---
+
+<Layout
+  title={lang === "vi" ? "Quyết định Kỹ thuật" : "Tech Decisions"}
+  description={lang === "vi" ? "Các ghi chép quyết định kỹ thuật ngắn gọn giải thích các đánh đổi." : "Short technical decision records explaining trade-offs."}
+>
+  <header class="mb-12 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
+    <p class="terminal text-sm mb-3">git log ./decisions</p>
+    <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl text-[color:var(--color-text)]">
+      {lang === "vi" ? "Quyết định Kỹ thuật" : "Tech Decisions"}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">
+      {lang === "vi"
+        ? "Đánh đổi thực tế từ việc xây dựng những sản phẩm thực tế. Không giáo điều."
+        : "Practical trade-offs from building real things. Not dogma."}
+    </p>
+  </header>
+  <ContentList
+    searchable={true}
+    items={decisions.map((d) => ({
+      title: d.data.title,
+      href: localizePath(`/decisions/${cleanSlug(d.slug)}`, lang),
+      summary: d.data.summary,
+      date: d.data.updatedAt,
+      meta: `→ ${d.data.decision}`,
+    }))}
+    empty={t("list.empty.decisions")}
+  />
+</Layout>

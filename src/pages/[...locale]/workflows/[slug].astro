@@ -1,0 +1,37 @@
+---
+import ContentDetail from "~/layouts/ContentDetail.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl } from "~/lib/i18n";
+
+export async function getStaticPaths() {
+  const items = (await getCollection("workflows")).filter(isPublicEntry);
+  
+  return items.map((i) => {
+    const isVi = i.slug.startsWith("vi/");
+    const locale = isVi ? "vi" : undefined;
+    const slug = isVi ? i.slug.replace("vi/", "") : i.slug;
+    
+    return {
+      params: { locale, slug },
+      props: { entry: i },
+    };
+  });
+}
+
+const { entry } = Astro.props as { entry: any };
+const { Content } = await entry.render();
+const d = entry.data;
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<ContentDetail
+  title={d.title}
+  summary={d.summary}
+  contentType={lang === "vi" ? "Quy trình AI" : "AI Workflow"}
+  date={d.updatedAt}
+  meta={d.tools.map((t: string) => ({ label: "tool", value: t }))}
+>
+  <Content />
+</ContentDetail>

@@ -1,0 +1,50 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import ContentList from "~/components/ContentList.astro";
+import { isPublicEntry } from "~/lib/content";
+import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslations, localizePath } from "~/lib/i18n";
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: "vi" } },
+  ];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(Astro.url);
+
+const allWorkflows = (await getCollection("workflows")).filter(isPublicEntry);
+const workflows = allWorkflows
+  .filter((w) => (lang === "vi" ? w.slug.startsWith("vi/") : !w.slug.startsWith("vi/")));
+
+const cleanSlug = (slug: string) => slug.startsWith("vi/") ? slug.replace("vi/", "") : slug;
+---
+
+<Layout
+  title={lang === "vi" ? "Quy trình AI" : "AI Workflows"}
+  description={lang === "vi" ? "Quy trình làm việc được hỗ trợ bởi AI đã được kiểm nghiệm — không phải prompt ngẫu nhiên." : "Tested AI-assisted workflows — not random prompts."}
+>
+  <header class="mb-12 rounded-[var(--radius-3xl)] bg-[color:var(--color-off-white-sage)] p-7 md:p-10">
+    <p class="terminal text-sm mb-3">cat ./workflows/*.mdx</p>
+    <h1 class="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl text-[color:var(--color-text)]">
+      {lang === "vi" ? "Quy trình AI" : "AI Workflows"}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-muted)] md:text-lg">
+      {lang === "vi"
+        ? "Không có prompt ma thuật. Chỉ có các quy trình AI đã qua thử nghiệm đi kèm đầu vào, các bước thực hiện, kết quả và giới hạn."
+        : "No magic prompts. Just tested AI workflows with inputs, steps, outputs, limitations, and results."}
+    </p>
+  </header>
+  <ContentList
+    searchable={true}
+    items={workflows.map((w) => ({
+      title: w.data.title,
+      href: localizePath(`/workflows/${cleanSlug(w.slug)}`, lang),
+      summary: w.data.summary,
+      date: w.data.updatedAt,
+    }))}
+    empty={t("list.empty.tools")}
+  />
+</Layout>
