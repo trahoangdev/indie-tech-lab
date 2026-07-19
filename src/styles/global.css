@@ -24,6 +24,35 @@
   --color-text: #111111;
   --color-muted: #615e5b;
 
+  /* Status Colors */
+  --color-status-idea-text: #111111;
+  --color-status-idea-bg: #f3efeb;
+  --color-status-idea-border: #d8d3cc;
+
+  --color-status-building-text: #6d4300;
+  --color-status-building-bg: rgba(255, 153, 0, 0.12);
+  --color-status-building-border: rgba(255, 153, 0, 0.45);
+
+  --color-status-live-text: #1f7a3f;
+  --color-status-live-bg: rgba(31, 122, 63, 0.1);
+  --color-status-live-border: rgba(31, 122, 63, 0.35);
+
+  --color-status-paused-text: #615e5b;
+  --color-status-paused-bg: #e9eaeb;
+  --color-status-paused-border: #d8d3cc;
+
+  --color-status-failed-text: #9f2f20;
+  --color-status-failed-bg: rgba(159, 47, 32, 0.09);
+  --color-status-failed-border: rgba(159, 47, 32, 0.32);
+
+  --color-status-killed-text: #6f3c34;
+  --color-status-killed-bg: rgba(111, 60, 52, 0.1);
+  --color-status-killed-border: rgba(111, 60, 52, 0.3);
+
+  --color-status-archived-text: #615e5b;
+  --color-status-archived-bg: #e9eaeb;
+  --color-status-archived-border: #d8d3cc;
+
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
@@ -58,11 +87,9 @@
   }
 
   body {
-    background:
-      linear-gradient(90deg, rgba(17, 17, 17, 0.035) 1px, transparent 1px),
-      linear-gradient(180deg, rgba(17, 17, 17, 0.025) 1px, transparent 1px),
-      var(--color-bg);
-    background-size: 80px 80px;
+    background-image: radial-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-color: var(--color-bg);
     min-height: 100dvh;
   }
 
@@ -343,6 +370,81 @@
   .lab-select__menu button[aria-selected="true"] {
     background: var(--color-off-white-sage);
   }
+}
+
+.dark {
+  --color-midnight-ink: #f4f4f5;
+  --color-canvas-white: #18181b;
+  --color-off-white-sage: #27272a;
+  --color-faded-stone: #202023;
+  --color-gunmetal-gray: #a1a1aa;
+  --color-soft-concrete: #2c2c30;
+  --color-action-black: #ffffff;
+  --color-highlight-orange: #ff9900;
+
+  --color-bg: #09090b;
+  --color-surface: #141416;
+  --color-surface-2: #1e1e21;
+  --color-border: #28282b;
+  --color-primary: #ffffff;
+  --color-accent: #ff9900;
+  --color-text: #f4f4f5;
+  --color-muted: #a1a1aa;
+
+  /* Dark mode status overrides */
+  --color-status-idea-text: #e4e4e7;
+  --color-status-idea-bg: #18181b;
+  --color-status-idea-border: #27272a;
+
+  --color-status-building-text: #fdba74;
+  --color-status-building-bg: rgba(251, 146, 60, 0.1);
+  --color-status-building-border: rgba(251, 146, 60, 0.3);
+
+  --color-status-live-text: #4ade80;
+  --color-status-live-bg: rgba(74, 222, 128, 0.1);
+  --color-status-live-border: rgba(74, 222, 128, 0.3);
+
+  --color-status-paused-text: #a1a1aa;
+  --color-status-paused-bg: #18181b;
+  --color-status-paused-border: #27272a;
+
+  --color-status-failed-text: #f87171;
+  --color-status-failed-bg: rgba(248, 113, 113, 0.1);
+  --color-status-failed-border: rgba(248, 113, 113, 0.3);
+
+  --color-status-killed-text: #fca5a5;
+  --color-status-killed-bg: rgba(252, 165, 165, 0.08);
+  --color-status-killed-border: rgba(252, 165, 165, 0.25);
+
+  --color-status-archived-text: #a1a1aa;
+  --color-status-archived-bg: #18181b;
+  --color-status-archived-border: #27272a;
+
+  color-scheme: dark;
+}
+
+.dark body {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-color: var(--color-bg);
+}
+
+.dark .chip {
+  background: color-mix(in oklab, var(--color-surface) 60%, var(--color-surface-2));
+}
+
+/* Theme Toggle Sun/Moon display states */
+#theme-toggle .sun-icon {
+  display: none;
+}
+#theme-toggle .moon-icon {
+  display: block;
+}
+.dark #theme-toggle .sun-icon {
+  display: block;
+}
+.dark #theme-toggle .moon-icon {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
